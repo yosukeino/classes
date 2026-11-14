@@ -765,9 +765,145 @@ a {
   color: var(--muted);
 }
 
+.hero-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.hero-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-qr-card {
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+}
+
+.hero-qr-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-qr-img {
+  display: block;
+  border-radius: 8px;
+}
+
+.hero-qr-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.hero-qr-dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.hero-qr-dl:hover {
+  background: var(--navy-soft);
+  color: var(--ink);
+}
+
+.share-banner {
+  margin-top: 34px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 28px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.share-banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.share-banner-text h3 {
+  font-size: 19px;
+  font-weight: 800;
+  margin: 8px 0 6px;
+}
+
+.share-banner-text p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.share-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.share-banner-qr {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.share-banner-qr:hover {
+  transform: scale(1.03);
+  border-color: var(--primary);
+}
+
+.share-banner-qr img {
+  display: block;
+}
+
 @media (max-width: 768px) {
   .hero {
     padding: 26px 20px;
+  }
+  .hero-split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-qr-card {
+    align-self: stretch;
+    flex-direction: row;
+    justify-content: center;
+    gap: 16px;
+  }
+  .share-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
   }
   .steps-grid,
   .usage-grid,

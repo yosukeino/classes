@@ -9,6 +9,7 @@ import {
 } from "@/data/materials";
 import { PromptCopyCard } from "@/components/PromptCopyCard";
 import { QrShareButton } from "@/components/QrShareButton";
+import { StaticQrWidget } from "@/components/StaticQrWidget";
 
 export const metadata: Metadata = {
   title: "AIを活用して英語を学習する｜AI専属コーチ起動プロンプト集",
@@ -155,6 +156,8 @@ export default function AiEnglishCoachPage() {
           </figure>
         ))}
       </section>
+
+      <StaticQrWidget variant="banner" />
     </>
   );
 }
