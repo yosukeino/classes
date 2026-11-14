@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R7 共通テスト 英語リーディング 第6問 授業スライド</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --slide-bg: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --danger: #be123c;
+    --danger-soft: #fff1f2;
+    --border: #cbd5e1;
+    --shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+    line-height: 1.55;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Stage & Slide */
+  .stage {
+    width: 100vw;
+    height: calc(100vh - 54px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px;
+  }
+
+  .slide {
+    display: none;
+    width: min(1200px, 100%);
+    height: min(675px, 100%);
+    aspect-ratio: 16 / 9;
+    background: var(--slide-bg);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 36px 46px 32px;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide.active {
+    display: flex;
+  }
+
+  /* Header & Footer inside Slide */
+  .slide-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+  }
+
+  .slide-tag {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+
+  .slide-tag.teal { background: var(--accent); }
+  .slide-tag.amber { background: var(--warn); }
+
+  h1, h2, h3 { margin: 0; }
+
+  .slide-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+  }
+
+  .slide-page {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 14px;
+    min-height: 0;
+  }
+
+  /* Cover Slide */
+  .slide.cover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+    color: #ffffff;
+    justify-content: center;
+    padding: 56px 64px;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    width: fit-content;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 18px;
+  }
+
+  .cover h1 {
+    font-size: 42px;
+    line-height: 1.25;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  .cover .subtitle {
+    font-size: 22px;
+    color: #cbd5e1;
+    font-weight: 500;
+    margin-bottom: 34px;
+  }
+
+  .cover-agenda {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .cover-box {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  .cover-box strong {
+    display: block;
+    font-size: 16px;
+    color: #93c5fd;
+    margin-bottom: 4px;
+  }
+
+  .cover-box span {
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+
+  /* Layout Utilities */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .grid-2-wide {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .card.primary { background: var(--primary-soft); border-color: #93c5fd; }
+  .card.accent { background: var(--accent-soft); border-color: #5eead4; }
+  .card.warn { background: var(--warn-soft); border-color: #fcd34d; }
+  .card.danger { background: var(--danger-soft); border-color: #fda4af; }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+
+  .en {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    color: #0f172a;
+    background: rgba(255,255,255,0.75);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .en-quote {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    line-height: 1.5;
+    background: #f1f5f9;
+    border-left: 4px solid var(--primary);
+    padding: 8px 12px;
+    border-radius: 0 8px 8px 0;
+    margin: 4px 0;
+  }
+
+  /* Timeline Flow */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    position: relative;
+  }
+
+  .tl-step {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fff;
+    position: relative;
+  }
+
+  .tl-step.highlight { border-color: var(--primary); background: var(--primary-soft); }
+  .tl-step.teal { border-color: var(--accent); background: var(--accent-soft); }
+
+  .tl-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--primary);
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .tl-step.teal .tl-num { background: var(--accent); }
+
+  .tl-step h3 { font-size: 15px; margin-bottom: 6px; }
+  .tl-step p { font-size: 13.5px; margin: 0; color: #334155; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: #e2e8f0;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .ok { color: #047857; font-weight: 800; }
+  .ng { color: #be123c; font-weight: 800; }
+
+  .answer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #047857;
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    width: fit-content;
+  }
+
+  ul.clean {
+    margin: 4px 0 0;
+    padding-left: 18px;
+  }
+
+  ul.clean li {
+    margin-bottom: 6px;
+    font-size: 14.5px;
+  }
+
+  /* Interactive Teacher Q&A Reveal */
+  .qa-card {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 15px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .qa-prompt {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .qa-toggle {
+    align-self: flex-start;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .qa-toggle:hover { opacity: 0.9; }
+
+  .qa-answer {
+    display: none;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 7px 10px;
+    font-size: 13.5px;
+    color: #134e4a;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .qa-card.open .qa-answer { display: block; }
+
+  /* Controls Bar */
+  .controls {
+    height: 54px;
+    width: 100%;
+    background: #020617;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    font-size: 13.5px;
+    border-top: 1px solid #1e293b;
+  }
+
+  .controls-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  button.nav-btn {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  button.nav-btn:hover { background: #334155; }
+  button.nav-btn:disabled { opacity: 0.4; cursor: default; }
+
+  /* Grid Overview Mode */
+  body.overview {
+    overflow-y: auto;
+    height: auto;
+    display: block;
+    padding-bottom: 64px;
+  }
+  body.overview .stage {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+    gap: 20px;
+    padding: 24px;
+  }
+  body.overview .slide {
+    display: flex;
+    width: 100%;
+    height: auto;
+    min-height: 290px;
+    cursor: pointer;
+    transform: none;
+  }
+  body.overview .slide:hover {
+    outline: 4px solid #60a5fa;
+  }
+  body.overview .controls {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+  }
+
+  /* Print Styles (PDF Export) */
+  @media print {
+    body {
+      background: #fff;
+      overflow: visible;
+      height: auto;
+      display: block;
+    }
+    .controls, .qa-toggle { display: none !important; }
+    .stage {
+      display: block;
+      padding: 0;
+      height: auto;
+    }
+    .slide {
+      display: flex !important;
+      width: 100%;
+      height: 100vh;
+      box-shadow: none;
+      border-radius: 0;
+      page-break-after: always;
+      break-after: page;
+    }
+    .qa-answer { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<main class="stage" id="stage">
+
+  <!-- SLIDE 1: Cover -->
+  <section class="slide cover active">
+    <div class="cover-badge">令和7年度 大学入学共通テスト 本試験（p.24–27）</div>
+    <h1>英語リーディング 第6問<br>『Bluebird &amp; Melody: Real Heroes』</h1>
+    <div class="subtitle">配点：12点 ／ 物語文の精読・時系列再構成・批判的読解（フィードバック作成）</div>
+    <div class="cover-agenda">
+      <div class="cover-box">
+        <strong>01. 本文構造と測られる力</strong>
+        <span>入れ子型の時間軸（回想）を整理し、新課程で問われる4つの力を確認する</span>
+      </div>
+      <div class="cover-box">
+        <strong>02. 設問解説（問1〜問4）</strong>
+        <span>正解の根拠だけでなく「他の選択肢がなぜダメなのか」を全肢つぶす</span>
+      </div>
+      <div class="cover-box">
+        <strong>03. 精読チェック発問集</strong>
+        <span>設問に出てこない英文でも「本当に読めているか」を授業中の問いかけで確認</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: Overview & Timeline -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title"><span class="slide-tag">全体概要</span>本文のストーリーと「入れ子の時間軸」</div>
+      <div class="slide-page">Slide 2 / 10</div>
+    </div>
+    <div class="slide-body">
+      <div class="card primary" style="padding: 10px 14px;">
+        <strong>設定（リード文）：</strong>作家志望の友人 <strong>Harry</strong> が書いた短編小説を読み、感想メール（フィードバック）を返す。<br>
+        <strong>主人公（語り手 <span class="en">I</span>）：</strong>世界的に有名なヒーロー <strong>Bluebird</strong>。かつての「名ばかりのヒーロー」から「真のヒーロー」への再生を描く。
+      </div>
+
+      <div style="font-size: 14px; font-weight: 800; color: var(--warn);">⚠ 注意！ 本文の並び順 ≠ 実際の時系列（フラッシュバック構成）</div>
+
+      <div class="timeline">
+        <div class="tl-step">
+          <div class="tl-num">本文①（p.24上）</div>
+          <h3>【現在】導入の宣言</h3>
+          <p>「かつては名ばかりだったが、今は称号に値するヒーローだ」と語り始める。</p>
+        </div>
+        <div class="tl-step highlight">
+          <div class="tl-num">本文②（p.24中〜25上）</div>
+          <h3>【近過去】Whiskers 事件</h3>
+          <p>ヤラセ番組の撮影中に猫を見失うハプニング。謎の新人 <strong>Melody</strong> の能力で救出。</p>
+        </div>
+        <div class="tl-step teal">
+          <div class="tl-num">本文③（p.25中）</div>
+          <h3>【大過去】幼少〜レンジャー期</h3>
+          <p>12歳で飛行能力に目覚め、母から<strong>超能力を持つ姉</strong>の存在を知る。のち Team Hero へ。</p>
+        </div>
+        <div class="tl-step highlight">
+          <div class="tl-num">本文④（p.25下）</div>
+          <h3>【事件直後〜現在】再出発</h3>
+          <p>Melody が脱退し置き手紙を残す。正体が<strong>姉</strong>だと気づき <strong>REAL HEROES</strong> を始動。</p>
+        </div>
+      </div>
+
+      <div class="card warn" style="font-size: 14px; padding: 10px 14px;">
+        <strong>ストーリーの核心対比：</strong>
+        「名ばかりのヒーロー（<span class="en">a superhero in name</span> / <span class="en">fake superhero</span>）」 <strong>VS</strong> 「真のヒーロー（<span class="en">REAL HEROES</span>）」
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: Skills Tested -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title"><span class="slide-tag">出題意図</span>この問題で測られる4つの読解力</div>
+      <div class="slide-page">Slide 3 / 10</div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2" style="flex: 1;">
+        <div class="card primary">
+          <div class="card-title">① 時系列の再構成力（問1）</div>
+          <p style="font-size: 14px; margin: 6px 0 0;">回想が入れ子になった物語を読み、登場順に惑わされず「人生の正しい時間軸」へ並べ替える力。</p>
+        </div>
+        <div class="card accent">
+          <div class="card-title">② 情報・人物の正確な仕分け（問1・問2）</div>
+          <p style="font-size: 14px; margin: 6px 0 0;">「作者 Harry」と「主人公 Bluebird」、「Bluebird の能力」と「Melody の能力」を混同せず切り分ける力。</p>
+        </div>
+        <div class="card warn">
+          <div class="card-title">③ 複数箇所の統合＆言い換え力（問2・問3）</div>
+          <p style="font-size: 14px; margin: 6px 0 0;">散らばった具体描写（猫＋主人公の心を読む等）を統合して抽象選択肢へ変換し、指示語 <span class="en">that</span> の中身を言い換える力。</p>
+        </div>
+        <div class="card danger">
+          <div class="card-title">④「明示」「示唆」「未言及」の判別力（問4）</div>
+          <p style="font-size: 14px; margin: 6px 0 0;">直接書かれた情報だけでなく、文脈から<strong>示唆されている情報（姉弟関係）</strong>を見抜き、完全な未言及事項と区別する力。</p>
+        </div>
+      </div>
+      <div class="card" style="font-size: 14px; padding: 10px 16px;">
+        <strong>指導のポイント：</strong>共通テストの物語文は「雰囲気読み」を徹底的に狙い撃ちします。<strong>時間軸の線引き</strong>と<strong>誰の行動・能力か（主語管理）</strong>を意識させるのが鍵です。
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: Q1 -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title"><span class="slide-tag">問1【24〜27】</span>Bluebird の成長段階の並べ替え</div>
+      <div class="slide-page">Slide 4 / 10</div>
+    </div>
+    <div class="slide-body">
+      <div class="answer-pill">正解： 24 ⑤ → 25 ④ → 26 ② → 27 ①</div>
+
+      <div class="grid-4">
+        <div class="card primary">
+          <div class="card-title">24：⑤ ordinary boy</div>
+          <p style="font-size: 13px; margin: 0;">12歳で能力に気づくまでは、自然公園で暮らす普通の少年。（p.25 第2段落）</p>
+        </div>
+        <div class="card primary">
+          <div class="card-title">25：④ super park ranger</div>
+          <p style="font-size: 13px; margin: 0;">両親を手伝い、空を飛んで遭難者を救助。"Amazing Park Ranger Boy" に。（p.25 第3段落）</p>
+        </div>
+        <div class="card primary">
+          <div class="card-title">26 ② performer</div>
+          <p style="font-size: 13px; margin: 0;">Team Hero 加入後、テレビ番組で人助けを演じる俳優状態に。（p.24 第2〜3段落）</p>
+        </div>
+        <div class="card primary">
+          <div class="card-title">27 ① hero again</div>
+          <p style="font-size: 13px; margin: 0;">Melody と REAL HEROES を立ち上げ、真のヒーローに返り咲く。（p.24・25）</p>
+        </div>
+      </div>
+
+      <div class="card danger">
+        <div class="card-title" style="color: var(--danger);">なぜ ③ He is a professional writer. はダメなのか？（二重のトラップ）</div>
+        <ul class="clean">
+          <li><strong>人物のすり替え：</strong>作家を目指しているのは主人公の Bluebird ではなく、リード文の友人 <strong>Harry</strong>。</li>
+          <li><strong>事実のすり替え：</strong>その Harry ですら <span class="en">wants to be a professional writer</span>（なりたい）であり、<span class="en">is</span>（すでになっている）ではない！</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: Q2 -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title"><span class="slide-tag">問2【28】</span>Melody の超能力の組み合わせ</div>
+      <div class="slide-page">Slide 5 / 10</div>
+    </div>
+    <div class="slide-body">
+      <div class="answer-pill">正解： ④（B, C, E, and F）</div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 7%;">記号</th>
+            <th style="width: 35%;">選択肢の内容</th>
+            <th style="width: 8%;">判定</th>
+            <th>本文の根拠 ／ ダメな理由</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A</strong></td>
+            <td>fly at very high altitudes</td>
+            <td class="ng">×</td>
+            <td>空を飛ぶのは <strong>Bluebird の能力</strong>（<span class="en">the flyer in the family</span>）。「非常に高い高度」という記述もなし。</td>
+          </tr>
+          <tr>
+            <td><strong>B</strong></td>
+            <td>imitate sounds perfectly</td>
+            <td class="ok">○</td>
+            <td>p.24：<span class="en">Melody, who could recreate any sound, produced a cat’s meow</span>（どんな音も再現）</td>
+          </tr>
+          <tr>
+            <td><strong>C</strong></td>
+            <td>read the minds of animals and people</td>
+            <td class="ok">○</td>
+            <td><strong>動物：</strong>猫の考えを読む（<span class="en">Whiskers thinks...</span>）／ <strong>人：</strong>Bluebird が心で思った愚痴を見抜く</td>
+          </tr>
+          <tr>
+            <td><strong>D</strong></td>
+            <td>see extremely long distances</td>
+            <td class="ng">×</td>
+            <td>p.25：<span class="en">I could fly and see for miles</span> → これは <strong>Bluebird の能力</strong>！</td>
+          </tr>
+          <tr>
+            <td><strong>E</strong></td>
+            <td>speak to people using telepathy</td>
+            <td class="ok">○</td>
+            <td>p.25：姿を消した状態で <span class="en">a voice popped into my head</span>（頭の中に直接話しかける）</td>
+          </tr>
+          <tr>
+            <td><strong>F</strong></td>
+            <td>transport herself to different places instantly</td>
+            <td class="ok">○</td>
+            <td>p.24：<span class="en">teleport to any place on earth in less than a second</span>（1秒未満で瞬間移動）</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="font-size: 13.5px; color: #334155;">
+        <strong>他選択肢の切り方：</strong>①（A,B,D,F）・②（A,C,D,E）・③（B,C,D,E）はすべて <strong>Bluebird の能力（A・D）</strong> が混入しているため×。
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: Q3 -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title"><span class="slide-tag">問3【29】</span>母の言葉 “We won’t let that happen to you.” の真意</div>
+      <div class="slide-page">Slide 6 / 10</div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2-wide">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="answer-pill">正解： ③ keep you together with us</div>
+          <div class="en-quote">
+            I learned my parents had been told to <strong>send her to a special facility</strong> for extraordinary children... “I know now that we should never have <strong>let her go</strong>. We won’t let <strong><u>that</u></strong> happen to you,” said my mother. （p.25 第2段落）
+          </div>
+          <div class="card accent" style="font-size: 14px;">
+            <strong>指示語 <span class="en">that</span> の解決：</strong><br>
+            <span class="en">that</span> ＝ 姉のように特別な施設へ送ること（手放して離れ離れになること）。<br>
+            「あなたにはそうさせない」＝ <strong>「私たちと一緒に手元に置く」</strong>（③）。
+          </div>
+        </div>
+
+        <div class="card danger">
+          <div class="card-title" style="color: var(--danger);">なぜ他の選択肢はダメなのか？</div>
+          <ul class="clean">
+            <li><span class="ng">① control your powers</span><br>母は能力を制限・制御しようとは言っていない（むしろ後のハイカー救助も止めない）。「超能力の親の反応」という<strong>先入観トラップ</strong>。</li>
+            <li><span class="ng">② hire you as a superhero</span><br>両親はパークレンジャーであり、子どもを雇う組織ではない。スカウトしたのは後の Team Hero。</li>
+            <li><span class="ng">④ make sure you don’t commit crimes</span><br>本文中に「犯罪」や悪用の懸念に関する記述は一切なし。同じく先入観トラップ。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: Q4 -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title"><span class="slide-tag">問4【30・31】</span>追加すべき詳細（言及も示唆もされていないもの）</div>
+      <div class="slide-page">Slide 7 / 10</div>
+    </div>
+    <div class="slide-body">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <div class="answer-pill">正解： ③・④（順不同）</div>
+        <div class="card warn" style="padding: 6px 14px; font-size: 14px;">
+          設問の絶対条件：<strong><span class="en">which are not mentioned or suggested</span>（言及も示唆もされていない）</strong>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 34%;">選択肢</th>
+            <th style="width: 16%;">本文での扱い</th>
+            <th style="width: 8%;">判定</th>
+            <th>根拠・解説</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① Bluebird’s childhood experiences</strong></td>
+            <td>明記あり</td>
+            <td class="ng">×</td>
+            <td>NY州の州立公園で育ち、12歳で木登り中に能力に気づいたことが書かれている。</td>
+          </tr>
+          <tr>
+            <td><strong>② Bluebird’s view on the reality show</strong></td>
+            <td>明記あり</td>
+            <td class="ng">×</td>
+            <td><span class="en">silly television shows</span> / <span class="en">pretended</span> / <span class="en">how foolish I looked</span> と明確に語っている。</td>
+          </tr>
+          <tr style="background: #ecfdf5;">
+            <td><strong>③ how Melody learned she had superpowers</strong></td>
+            <td><strong>言及も示唆もなし</strong></td>
+            <td class="ok">○</td>
+            <td>Bluebird の12歳での覚醒は書かれているが、Melody がどう気づいたかは一切不明。</td>
+          </tr>
+          <tr style="background: #ecfdf5;">
+            <td><strong>④ the reason why Melody joined Team Hero</strong></td>
+            <td><strong>言及も示唆もなし</strong></td>
+            <td class="ok">○</td>
+            <td>脱退と誘いの理由は分かるが、<strong>そもそもなぜ Team Hero に入ったのか</strong>は不明。</td>
+          </tr>
+          <tr>
+            <td><strong>⑤ the relationship between Bluebird and Melody</strong></td>
+            <td><strong>示唆あり</strong></td>
+            <td class="ng">×</td>
+            <td><strong>最大の引っ掛け！</strong> 直接「姉だ」とは書かれていないが、<strong>「姉の存在」＋「family business」＋「our parents」</strong>から姉弟関係が強く示唆されている。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: Teacher Check Q&A 1 -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title"><span class="slide-tag teal">精読チェック①</span>生徒への問いかけ（対比・皮肉・状況把握）</div>
+      <div class="slide-page">Slide 8 / 10</div>
+    </div>
+    <div class="slide-body">
+      <div class="qa-card">
+        <div class="qa-prompt">Q1. p.24 冒頭：<span class="en">Before, I was only a superhero <u>in name</u>, but now, I <u>deserve my title</u>.</span><br>「<span class="en">in name</span> って『名前の中で』じゃないよね？ どういう意味で、何の単語と対比されてる？」</div>
+        <button class="qa-toggle" onclick="toggleQA(this)">狙い・答えを表示</button>
+        <div class="qa-answer"><strong>狙い：</strong>熟語 <span class="en">in name (only)</span>＝「名ばかりの」が取れるか。第2段落の <span class="en">fake superhero</span> や、最後の <span class="en">REAL HEROES</span> と呼応する物語全体のテーマ確認。</div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-prompt">Q2. p.24 中盤：<span class="en">filming The Lives of Heroes, a <u>reality</u> show... The <u>reality</u>, however, was that we were actors</span><br>「2回 <span class="en">reality</span> が出てくるけど、作者はどういう皮肉を込めてる？」</div>
+        <button class="qa-toggle" onclick="toggleQA(this)">狙い・答えを表示</button>
+        <div class="qa-answer"><strong>狙い：</strong>「リアリティ番組（台本なしの現実を見せる番組という建前）」と「しかし実際の現実（The reality）は演技だった」というダブルミーニング的な皮肉に気づけているか。</div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-prompt">Q3. p.24 中盤：<span class="en">To my surprise, the crew member told me that she had lost Whiskers</span><br>「これヤラセの撮影だったんだよね？ なのに Bluebird が『驚いたことに』となったのは、何が台本と違ったから？」</div>
+        <button class="qa-toggle" onclick="toggleQA(this)">狙い・答えを表示</button>
+        <div class="qa-answer"><strong>狙い：</strong>排水溝の中で猫を抱えて待っているはずのスタッフが、<strong>本当に猫を取り逃がしてしまっていた</strong>（ヤラセのはずがガチの捜索になった）という状況変化を正確に追えているか。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: Teacher Check Q&A 2 -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title"><span class="slide-tag teal">精読チェック②</span>生徒への問いかけ（文法・構文・核心の推論）</div>
+      <div class="slide-page">Slide 9 / 10</div>
+    </div>
+    <div class="slide-body">
+      <div class="qa-card">
+        <div class="qa-prompt">Q4. p.25 冒頭：<span class="en">I was thinking about how foolish I looked. Suddenly, a voice popped into my head, “You <u>do</u> look foolish...”</span><br>「この <span class="en">do</span> は何？ あと、Bluebird はその直前『俺ってバカだな』って声に出して言ったのかな？」</div>
+        <button class="qa-toggle" onclick="toggleQA(this)">狙い・答えを表示</button>
+        <div class="qa-answer"><strong>狙い：</strong>①強調の <span class="en">do</span>（「本当にバカみたいに見えるよ」）、②頭の中で思っていただけ（<span class="en">was thinking</span>）＋姿を消した後の声（<span class="en">popped into my head</span>）＝ 問2の「読心」と「テレパシー」両方の根拠。</div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-prompt">Q5. p.25 中盤：<span class="en">I learned my parents <u>had been told</u> to send her to a special facility</span><br>「施設に送ることを決めたのは両親が自分から？ 誰かに言われて？ しかも『いつ』のこと？」</div>
+        <button class="qa-toggle" onclick="toggleQA(this)">狙い・答えを表示</button>
+        <div class="qa-answer"><strong>狙い：</strong>過去完了受動態 <span class="en">had been told to V</span>（「〜するように言われていた」）の正確な把握。両親は外部から説得されて姉を手放したからこそ、次の「手放すべきではなかった」という後悔に繋がる。</div>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-prompt">Q6. p.25 最終文：<span class="en">After reading the note, I understood who Melody was.</span><br>「本文のどこにも『Melody は姉だ』とは書いてない。結局 Melody って誰で、どこからそう証明できる？」</div>
+        <button class="qa-toggle" onclick="toggleQA(this)">狙い・答えを表示</button>
+        <div class="qa-answer"><strong>狙い：</strong>①メモの <span class="en">family business</span>、②最終文の <span class="en">our parents</span>、③回想の <span class="en">You have an older sister</span> の3点を自力で繋げ、問4の ⑤ を自信を持って切れる状態にする。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: Summary -->
+  <section class="slide">
+    <div class="slide-header">
+      <div class="slide-title"><span class="slide-tag amber">まとめ</span>共通テスト 第6問（物語＋フィードバック）攻略の鉄則</div>
+      <div class="slide-page">Slide 10 / 10</div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2" style="flex: 1;">
+        <div class="card primary">
+          <div class="card-title">鉄則① 回想シーンは「時間軸」をメモする</div>
+          <p style="font-size: 14.5px;">英語の物語は「現在 → 近過去 → 大過去」と時間が飛びます。段落の区切り（◆◆◆◆◆）ごとに「いつの話か」を余白にメモするだけで、問1の並べ替えミスが激減します。</p>
+        </div>
+        <div class="card accent">
+          <div class="card-title">鉄則② 登場人物ごとの「設定・能力」を分ける</div>
+          <p style="font-size: 14.5px;">問1の③（Harry と Bluebird の混同）や問2の A・D（Bluebird と Melody の能力混同）のように、「書いてあるけど別の人の話」が定番の不正解パターンです。</p>
+        </div>
+        <div class="card warn">
+          <div class="card-title">鉄則③ 「先入観・一般常識」で補わない</div>
+          <p style="font-size: 14.5px;">問3の①・④のように、「ヒーローものの親ならこう言いそう」という思い込みで作られた選択肢に注意。必ず直前の指示語や具体的な根拠に立ち返りましょう。</p>
+        </div>
+        <div class="card danger">
+          <div class="card-title">鉄則④ “mentioned” と “suggested” を区別する</div>
+          <p style="font-size: 14.5px;">問4の ⑤ のように、「直接明記されていなくても文脈から確実に示唆されていること」は「既出」扱いです。伏線回収（メモ＋両親＋姉）を見逃さない精読を！</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="controls">
+  <div class="controls-group">
+    <button class="nav-btn" id="prevBtn" onclick="moveSlide(-1)">← 前へ</button>
+    <span id="counter">1 / 10</span>
+    <button class="nav-btn" id="nextBtn" onclick="moveSlide(1)">次へ →</button>
+  </div>
+  <div class="controls-group">
+    <span style="font-size: 12px; color: #94a3b8;">操作: ← / → キーで移動 ・ G キーで一覧表示</span>
+    <button class="nav-btn" onclick="toggleOverview()">一覧 (G)</button>
+    <button class="nav-btn" onclick="window.print()">PDF保存 / 印刷</button>
+  </div>
+</footer>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let current = 0;
+
+  function showSlide(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.getElementById('counter').textContent = `${current + 1} / ${slides.length}`;
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === slides.length - 1;
+  }
+
+  function moveSlide(delta) {
+    showSlide(current + delta);
+  }
+
+  function toggleQA(btn) {
+    const card = btn.closest('.qa-card');
+    card.classList.toggle('open');
+    btn.textContent = card.classList.contains('open') ? '狙い・答えを隠す' : '狙い・答えを表示';
+  }
+
+  function toggleOverview() {
+    document.body.classList.toggle('overview');
+  }
+
+  slides.forEach((s, i) => {
+    s.addEventListener('click', (e) => {
+      if (document.body.classList.contains('overview') && !e.target.closest('button')) {
+        document.body.classList.remove('overview');
+        showSlide(i);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      if (document.body.classList.contains('overview')) return;
+      e.preventDefault();
+      moveSlide(1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      if (document.body.classList.contains('overview')) return;
+      e.preventDefault();
+      moveSlide(-1);
+    } else if (e.key.toLowerCase() === 'g') {
+      toggleOverview();
+    }
+  });
+
+  showSlide(0);
+</script>
+</body>
+</html>
