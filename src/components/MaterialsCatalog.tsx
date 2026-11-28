@@ -13,6 +13,7 @@ const CATEGORIES: Array<"すべて" | MaterialCategory> = [
   "すべて",
   "AI活用・学習法",
   "共通テスト対策",
+  "理科・物理",
   "プリント・その他",
 ];
 
@@ -89,7 +90,7 @@ export function MaterialsCatalog({ items }: MaterialsCatalogProps) {
                   <div className="card-meta">
                     {item.featured && (
                       <span className="badge badge-teal">
-                        <Sparkles size={12} /> 講義配布
+                        <Sparkles size={12} /> {item.featuredLabel ?? "講義配布"}
                       </span>
                     )}
                     <span className="badge badge-blue">{item.category}</span>

@@ -1,4 +1,8 @@
-export type MaterialCategory = "AI活用・学習法" | "共通テスト対策" | "プリント・その他";
+export type MaterialCategory =
+  | "AI活用・学習法"
+  | "共通テスト対策"
+  | "理科・物理"
+  | "プリント・その他";
 
 export interface MaterialItem {
   id: string;
@@ -10,6 +14,7 @@ export interface MaterialItem {
   href: string;
   isExternalHtml?: boolean;
   featured?: boolean;
+  featuredLabel?: string;
   tags: string[];
 }
 
@@ -45,6 +50,19 @@ export const MATERIALS: MaterialItem[] = [
     href: "/materials/ai-english-coach",
     featured: true,
     tags: ["プロンプト集", "ワンタップコピー", "長文・単語・英作文"],
+  },
+  {
+    id: "mirror-simulator",
+    title: "光と鏡シミュレーター：凹面鏡・平面鏡・凸面鏡",
+    subtitle:
+      "凹面鏡で上下左右が反転する理由、平面鏡との違い、凸面鏡（カーブミラー）で小さく広く映るしくみを、横・真上の光線図と正面の鏡像で同時に体験できます。",
+    category: "理科・物理",
+    target: "中学・高校 理科",
+    updatedAt: "2026-11-28",
+    href: "/materials/mirror-simulator",
+    featured: true,
+    featuredLabel: "体験教材",
+    tags: ["光の反射", "凹面鏡", "凸面鏡", "シミュレーター"],
   },
   {
     id: "r7-reading-q6",

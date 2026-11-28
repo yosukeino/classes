@@ -6,9 +6,13 @@ import QRCode from "qrcode";
 
 interface QrShareButtonProps {
   label?: string;
+  description?: string;
 }
 
-export function QrShareButton({ label = "教室投影用QRコード" }: QrShareButtonProps) {
+export function QrShareButton({
+  label = "教室投影用QRコード",
+  description = "カメラで読み取ると、このページをそのまま開いてプロンプトをワンタップコピーできます。",
+}: QrShareButtonProps) {
   const [open, setOpen] = useState(false);
   const [url, setUrl] = useState("");
   const [qrDataUrl, setQrDataUrl] = useState("");
@@ -71,7 +75,7 @@ export function QrShareButton({ label = "教室投影用QRコード" }: QrShareB
               </button>
             </div>
             <p style={{ fontSize: "13.5px", color: "#475569" }}>
-              カメラで読み取ると、このページをそのまま開いてプロンプトをワンタップコピーできます。
+              {description}
             </p>
             <div className="qr-box">
               {qrDataUrl ? (
