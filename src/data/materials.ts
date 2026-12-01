@@ -40,6 +40,19 @@ export interface UsagePattern {
 
 export const MATERIALS: MaterialItem[] = [
   {
+    id: "j2-science-humidity",
+    title: "中2理科 指導ガイド：空気中にふくまれる水蒸気の量（50分・板書案つき）",
+    subtitle:
+      "飽和水蒸気量・露点・湿度を「空気＝目に見えないコップ」の比喩で教える50分1コマ指導案。導入トーク、黒板レイアウト図、つまずき対策、原本PDF（p.86〜91）を収録。",
+    category: "理科・物理",
+    target: "中学2年生 理科",
+    updatedAt: "2026-12-01",
+    href: "/materials/j2-science-humidity",
+    featured: true,
+    featuredLabel: "指導ガイド",
+    tags: ["飽和水蒸気量", "露点・湿度", "50分指導案", "板書ガイド", "PDF資料つき"],
+  },
+  {
     id: "ai-english-coach",
     title: "AIを活用して英語を学習する：AI専属コーチ起動プロンプト集",
     subtitle:

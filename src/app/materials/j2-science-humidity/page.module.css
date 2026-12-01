@@ -1,0 +1,570 @@
+/* 50-minute timeline bar & table */
+.timelineCard {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.timeBar {
+  display: flex;
+  width: 100%;
+  height: 32px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.timeSeg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0 4px;
+}
+
+.segIntro {
+  background: #0d9488;
+}
+.segMain1 {
+  background: #1d4ed8;
+}
+.segMain2 {
+  background: #2563eb;
+}
+.segPractice {
+  background: #0f766e;
+}
+.segWrap {
+  background: #334155;
+}
+
+.scheduleTableWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scheduleTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.scheduleTable th,
+.scheduleTable td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.scheduleTable th {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--muted);
+  background: #f8fafc;
+  white-space: nowrap;
+}
+
+.scheduleTable tr:last-child td {
+  border-bottom: none;
+}
+
+.timeCell {
+  font-weight: 800;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.phaseBadge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Intro talk script */
+.talkGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.talkBox {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-left: 5px solid var(--teal);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+
+.talkBoxCore {
+  border-left-color: var(--primary);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.talkLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--teal-dark);
+  background: var(--teal-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.talkBoxCore .talkLabel {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.talkText {
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.75;
+}
+
+.talkText p + p {
+  margin-top: 8px;
+}
+
+/* 4-card analogy map */
+.analogyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.analogyCard {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.analogyTerm {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.analogyMeaning {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.analogySub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Phase detail cards */
+.phaseStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.phaseCard {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.phaseHeader {
+  padding: 15px 20px;
+  background: #f8fafc;
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.phaseHeader h3 {
+  font-size: 17.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.phaseBody {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.pointList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pointList li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.pointList li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 900;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.whyItem {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 13.5px;
+}
+
+.whyItem strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.callout {
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: 13.5px;
+  color: #78350f;
+}
+
+.callout strong {
+  color: #92400e;
+}
+
+.formulaBox {
+  background: var(--primary-soft);
+  border: 1.5px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.35;
+}
+
+.fractionNum {
+  border-bottom: 2px solid var(--ink);
+  padding: 0 8px 3px;
+}
+
+.fractionDen {
+  padding: 3px 8px 0;
+}
+
+/* Blackboard Guide */
+.blackboardWrap {
+  background: #7c5230;
+  padding: 10px;
+  border-radius: 18px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  margin-bottom: 14px;
+}
+
+.blackboard {
+  background: radial-gradient(circle at 25% 20%, #1e4d3b 0%, #163b2d 55%, #112e23 100%);
+  border-radius: 10px;
+  padding: 20px;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.chalkLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+  font-size: 12.5px;
+}
+
+.chalkLegendTitle {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #e2e8f0;
+}
+
+.chalkChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chalkChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.chalkDot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.boardColumns {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 18px;
+}
+
+.boardCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  padding-right: 14px;
+  border-right: 1px dashed rgba(255, 255, 255, 0.22);
+}
+
+.boardCol:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.boardColHead {
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 10px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+.chalkYellow {
+  color: #fde047;
+  font-weight: 800;
+}
+
+.chalkBlue {
+  color: #7dd3fc;
+  font-weight: 800;
+}
+
+.chalkRed {
+  color: #fda4af;
+  font-weight: 800;
+}
+
+.boardTitle {
+  font-size: 15.5px;
+  font-weight: 800;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+  padding-bottom: 4px;
+}
+
+.boardBox {
+  border: 1.5px solid rgba(253, 224, 71, 0.55);
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.boardBoxRed {
+  border-color: rgba(253, 164, 175, 0.65);
+}
+
+.boardSvgWrap {
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.boardSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.boardFormula {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+
+.boardFrac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.3;
+}
+
+.boardFracNum {
+  border-bottom: 1.5px solid #fde047;
+  padding: 0 4px 2px;
+}
+
+.boardFracDen {
+  padding: 2px 4px 0;
+}
+
+.boardTips {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.boardTips ul {
+  margin-top: 8px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Source PDF Card */
+.pdfCard {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.pdfHeader {
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pdfMeta h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 6px 0 4px;
+}
+
+.pdfMeta p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.pdfActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pdfViewerWrap {
+  padding: 16px;
+  background: #e2e8f0;
+}
+
+.pdfIframe {
+  width: 100%;
+  height: 760px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: #ffffff;
+  display: block;
+}
+
+.pdfHint {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .boardColumns {
+    grid-template-columns: 1fr;
+  }
+  .boardCol {
+    padding-right: 0;
+    padding-bottom: 16px;
+    border-right: none;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+  }
+  .boardCol:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .analogyGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .talkGrid,
+  .whyGrid,
+  .analogyGrid {
+    grid-template-columns: 1fr;
+  }
+  .pdfHeader {
+    padding: 16px;
+  }
+  .pdfIframe {
+    height: 520px;
+  }
+}
