@@ -11,6 +11,7 @@ interface MaterialsCatalogProps {
 
 const CATEGORIES: Array<"すべて" | MaterialCategory> = [
   "すべて",
+  "英語・英文法",
   "AI活用・学習法",
   "共通テスト対策",
   "理科・物理",

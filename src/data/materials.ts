@@ -1,4 +1,5 @@
 export type MaterialCategory =
+  | "英語・英文法"
   | "AI活用・学習法"
   | "共通テスト対策"
   | "理科・物理"
@@ -39,6 +40,19 @@ export interface UsagePattern {
 }
 
 export const MATERIALS: MaterialItem[] = [
+  {
+    id: "j2-english-gerund",
+    title: "中2英語 指導ガイド：動名詞（導入トーク・動詞3チーム・板書案つき）",
+    subtitle:
+      "不定詞・進行形から橋渡しする動名詞の導入ガイド。enjoy/finish/stop 3兄弟など動詞3チーム分け、黒板レイアウト、つまずき先回り対策、原本PDF（p.108〜113）を収録。",
+    category: "英語・英文法",
+    target: "中学2年生 英語",
+    updatedAt: "2026-12-01",
+    href: "/materials/j2-english-gerund",
+    featured: true,
+    featuredLabel: "指導ガイド",
+    tags: ["動名詞", "不定詞との使い分け", "導入ガイド", "板書ガイド", "PDF資料つき"],
+  },
   {
     id: "j2-science-humidity",
     title: "中2理科 指導ガイド：空気中にふくまれる水蒸気の量（50分・板書案つき）",
