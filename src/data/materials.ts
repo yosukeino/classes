@@ -41,6 +41,19 @@ export interface UsagePattern {
 
 export const MATERIALS: MaterialItem[] = [
   {
+    id: "j1-j2-english-wh-questions",
+    title: "中1・中2英語 指導ガイド：疑問詞を使った疑問文の作り方（50分・板書案・演習つき）",
+    subtitle:
+      "「疑問詞（カタマリ）＋普通の疑問文」の黄金ルールと『指隠しチェック法』で、be動詞・一般動詞・時制の混乱を一気に解消。カタマリ疑問詞、答え方、中2発展（Who主語）、ミニ演習まで収録。",
+    category: "英語・英文法",
+    target: "中学1・2年生 英語",
+    updatedAt: "2026-12-03",
+    href: "/materials/j1-j2-english-wh-questions",
+    featured: true,
+    featuredLabel: "指導ガイド",
+    tags: ["疑問詞", "5W1H", "指隠しチェック", "板書ガイド", "中1・中2共通"],
+  },
+  {
     id: "j2-english-gerund",
     title: "中2英語 指導ガイド：動名詞（導入トーク・動詞3チーム・板書案つき）",
     subtitle:
