@@ -15,6 +15,7 @@ const CATEGORIES: Array<"すべて" | MaterialCategory> = [
   "AI活用・学習法",
   "共通テスト対策",
   "理科・物理",
+  "数学・図形",
   "プリント・その他",
 ];
 

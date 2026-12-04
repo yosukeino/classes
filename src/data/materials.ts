@@ -3,6 +3,7 @@ export type MaterialCategory =
   | "AI活用・学習法"
   | "共通テスト対策"
   | "理科・物理"
+  | "数学・図形"
   | "プリント・その他";
 
 export interface MaterialItem {
@@ -40,6 +41,19 @@ export interface UsagePattern {
 }
 
 export const MATERIALS: MaterialItem[] = [
+  {
+    id: "j1-math-octahedron",
+    title: "中1数学 3D体験教材：正八面体の空間関係（頂点・平行な面・平行な辺・ねじれの位置）",
+    subtitle:
+      "360度回転できる3D正八面体を直接タップして、①頂点に集まる辺と面（4本・4つ）、②平行な面（4組）、③平行な辺（6組）、④ねじれの位置（各4本）を立体的に完全攻略できます。",
+    category: "数学・図形",
+    target: "中学1年生 数学",
+    updatedAt: "2026-12-04",
+    href: "/materials/j1-math-octahedron",
+    featured: true,
+    featuredLabel: "3D体験教材",
+    tags: ["正八面体", "空間図形", "平行な面・辺", "ねじれの位置", "3Dシミュレーター"],
+  },
   {
     id: "j1-j2-english-wh-questions",
     title: "中1・中2英語 指導ガイド：疑問詞を使った疑問文の作り方（50分・板書案・演習つき）",
