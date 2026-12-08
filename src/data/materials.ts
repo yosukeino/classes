@@ -42,6 +42,19 @@ export interface UsagePattern {
 
 export const MATERIALS: MaterialItem[] = [
   {
+    id: "j2-english-that-clause",
+    title: "中2英語 まとめ＆プリント：接続詞 that とその仲間（A4穴埋めプリント・板書案つき）",
+    subtitle:
+      "授業中にそのまま配れるA4穴埋めまとめプリント（生徒用＋教師用解答PDF）と、「主語・動詞」だけで整理する要点まとめ・板書ガイド。I don't thinkの否定、時制の一致、be＋形容詞＋that、tell＋人＋that、both/betweenを収録。",
+    category: "英語・英文法",
+    target: "中学2年生 英語",
+    updatedAt: "2026-12-08",
+    href: "/materials/j2-english-that-clause",
+    featured: true,
+    featuredLabel: "指導ガイド・プリント",
+    tags: ["接続詞that", "A4穴埋めプリント", "時制の一致", "板書ガイド", "PDF資料つき"],
+  },
+  {
     id: "j1-math-octahedron",
     title: "中1数学 3D体験教材：正八面体の空間関係（頂点・平行な面・平行な辺・ねじれの位置）",
     subtitle:

@@ -1,0 +1,515 @@
+/* Scope callout */
+.scopeCallout {
+  background: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 14px;
+  padding: 15px 18px;
+  font-size: 14px;
+  color: #1e3a8a;
+  margin-bottom: 22px;
+  line-height: 1.65;
+}
+
+.scopeCallout strong {
+  color: #1d4ed8;
+}
+
+/* 4-Point Summary Stack */
+.pointStack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pointCard {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.pointCardHeader {
+  padding: 14px 20px;
+  background: #f8fafc;
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pointCardHeader h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pointNum {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pointCardBody {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Formula strip */
+.formulaBox {
+  background: #f8fafc;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formulaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.clausePill {
+  background: #ffffff;
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.clausePillSoft {
+  background: #eff6ff;
+  border: 1.5px solid var(--primary);
+  color: #1e3a8a;
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.thatBadge {
+  background: var(--primary);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 4px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.formulaDesc {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* Verb & Phrase Grids */
+.verbGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.verbChip {
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.verbEn {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.verbJa {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.adjGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.adjCard {
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.adjEn {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--teal-dark);
+}
+
+.adjJa {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.ruleList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.ruleList li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.ruleList li::before {
+  content: "・";
+  position: absolute;
+  left: 0;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.warnCallout {
+  background: #fff7ed;
+  border: 1.5px solid #fed7aa;
+  border-left: 4px solid #c2410c;
+  border-radius: 10px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.warnTitle {
+  font-size: 14px;
+  font-weight: 800;
+  color: #9a3412;
+}
+
+.exampleLine {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.exampleLine em {
+  font-style: normal;
+  color: #dc2626;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.exampleJa {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.exPanel {
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pairGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pairCard {
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pairLabel {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.pairEn {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.pairNote {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* Chalkboard Layout */
+.boardWrap {
+  background: #143628;
+  color: #f8fafc;
+  border-radius: 18px;
+  border: 6px solid #785334;
+  padding: 20px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+  overflow-x: auto;
+}
+
+.boardInner {
+  min-width: 720px;
+}
+
+.chalkLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+  font-size: 12.5px;
+}
+
+.chalkLegendTitle {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #e2e8f0;
+}
+
+.chalkChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chalkChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.chalkDot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.boardColumns {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 18px;
+}
+
+.boardCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  padding-right: 14px;
+  border-right: 1px dashed rgba(255, 255, 255, 0.22);
+}
+
+.boardCol:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.boardColHead {
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 10px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+.boardTitle {
+  font-size: 15.5px;
+  font-weight: 800;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+  padding-bottom: 4px;
+}
+
+.chalkYellow {
+  color: #fde047;
+  font-weight: 800;
+}
+
+.chalkBlue {
+  color: #7dd3fc;
+  font-weight: 800;
+}
+
+.chalkRed {
+  color: #fda4af;
+  font-weight: 800;
+}
+
+.boardMono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+}
+
+.boardBox {
+  border: 1.5px solid rgba(253, 224, 71, 0.55);
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.boardBoxRed {
+  border-color: rgba(253, 164, 175, 0.65);
+}
+
+.boardBoxBlue {
+  border-color: rgba(125, 211, 252, 0.55);
+}
+
+.boardDivider {
+  border-top: 1px dashed rgba(255, 255, 255, 0.25);
+  padding-top: 10px;
+}
+
+/* PDF Cards */
+.pdfCard {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.pdfHeader {
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pdfHeaderTeal {
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+}
+
+.pdfMeta h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 6px 0 4px;
+}
+
+.pdfMeta p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.pdfActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pdfViewerWrap {
+  padding: 16px;
+  background: #e2e8f0;
+}
+
+.pdfIframe {
+  width: 100%;
+  height: 760px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: #ffffff;
+  display: block;
+}
+
+.pdfHint {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .boardColumns,
+  .verbGrid,
+  .adjGrid,
+  .pairGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .boardCol {
+    padding-right: 0;
+    padding-bottom: 16px;
+    border-right: none;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+  }
+
+  .boardCol:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .pdfHeader {
+    padding: 16px;
+  }
+
+  .pdfIframe {
+    height: 520px;
+  }
+}
