@@ -42,6 +42,19 @@ export interface UsagePattern {
 
 export const MATERIALS: MaterialItem[] = [
   {
+    id: "j2-math-star-angles",
+    title: "中2数学 図解アニメーション：星型の5つの角の和はなぜ180°？（ブーメラン型つき）",
+    subtitle:
+      "星型の5つの角が外角の定理で1つの三角形△AFGに集まり180°になる仕組みを、角が飛んで合体するアニメーションと頂点ドラッグで体感。ポイント2（ブーメラン型）の図解アニメも同時収録。",
+    category: "数学・図形",
+    target: "中学2年生 数学",
+    updatedAt: "2026-12-08",
+    href: "/materials/j2-math-star-angles",
+    featured: true,
+    featuredLabel: "アニメ図解",
+    tags: ["星型五角形", "外角の定理", "ブーメラン型", "アニメーション図解", "中2数学"],
+  },
+  {
     id: "j2-english-that-clause",
     title: "中2英語 まとめ＆プリント：接続詞 that とその仲間（A4穴埋めプリント・板書案つき）",
     subtitle:
