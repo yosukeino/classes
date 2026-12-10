@@ -17,7 +17,7 @@ import {
   playChime,
   playMetronomeTick,
   playPianoNote,
-  speakEnglishPhrase,
+  playVocalClip,
   stopSpeaking,
 } from "@/lib/vocal-audio";
 import styles from "./VocalWarmupDojo.module.css";
@@ -155,8 +155,9 @@ export function VocalWarmupDojo() {
 
   // Menu 1: Articulators
   const [isReversed, setIsReversed] = useState(false);
-  const [speechRate, setSpeechRate] = useState<number>(0.85);
+  const [speechRate, setSpeechRate] = useState<number>(1.0);
   const [activeOrganIdx, setActiveOrganIdx] = useState<number | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
 
   // Menu 2: Mommy scale & Tongue Twisters
   const [mommyKeyIdx, setMommyKeyIdx] = useState<number>(0);
@@ -239,6 +240,20 @@ export function VocalWarmupDojo() {
     return () => window.clearInterval(id);
   }, [breathRunning]);
 
+  const playClipWithStatus = useCallback(
+    (clipName: string, fallbackText: string, rate = 1.0, onEnd?: () => void) => {
+      playVocalClip(clipName, fallbackText, {
+        rate,
+        onStart: () => setIsSpeaking(true),
+        onEnd: () => {
+          setIsSpeaking(false);
+          onEnd?.();
+        },
+      });
+    },
+    []
+  );
+
   const playArticulatorPhrase = (bothDirections: boolean) => {
     stopSpeaking();
     const forward = "The lips, the teeth, the tip of the tongue.";
@@ -246,7 +261,7 @@ export function VocalWarmupDojo() {
 
     const animateOrgans = (reverse: boolean) => {
       const order = reverse ? [2, 1, 0] : [0, 1, 2];
-      const stepMs = Math.round(620 / speechRate);
+      const stepMs = Math.round(780 / speechRate);
       setActiveOrganIdx(order[0]);
       window.setTimeout(() => setActiveOrganIdx(order[1]), stepMs);
       window.setTimeout(() => setActiveOrganIdx(order[2]), stepMs * 2);
@@ -256,14 +271,22 @@ export function VocalWarmupDojo() {
     if (bothDirections) {
       setIsReversed(false);
       animateOrgans(false);
-      speakEnglishPhrase(forward, speechRate, () => {
-        setIsReversed(true);
-        animateOrgans(true);
-        speakEnglishPhrase(backward, speechRate);
+      playVocalClip("lips-forward", forward, {
+        rate: speechRate,
+        onStart: () => setIsSpeaking(true),
+        onEnd: () => {
+          setIsReversed(true);
+          animateOrgans(true);
+          playClipWithStatus("lips-backward", backward, speechRate);
+        },
       });
     } else {
       animateOrgans(isReversed);
-      speakEnglishPhrase(isReversed ? backward : forward, speechRate);
+      playClipWithStatus(
+        isReversed ? "lips-backward" : "lips-forward",
+        isReversed ? backward : forward,
+        speechRate
+      );
     }
   };
 
@@ -355,9 +378,26 @@ export function VocalWarmupDojo() {
             {completedCount} / 4 メニュー完了
           </span>
         </span>
-        <span style={{ fontSize: "12px", color: "var(--muted)", fontWeight: 600 }}>
-          ※ 音声・ピアノ音階ガイドはブラウザ内蔵音源でそのまま鳴ります
-        </span>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          {isSpeaking ? (
+            <button
+              type="button"
+              onClick={() => {
+                stopSpeaking();
+                setIsSpeaking(false);
+              }}
+              className={`${styles.actionBtn} ${styles.btnRose}`}
+              style={{ padding: "5px 11px", fontSize: "12px" }}
+            >
+              <Pause size={13} />
+              音声を停止
+            </button>
+          ) : (
+            <span style={{ fontSize: "12px", color: "var(--muted)", fontWeight: 600 }}>
+              ※ ネイティブ英語MP3音声＆内蔵ピアノ音階でそのまま再生できます
+            </span>
+          )}
+        </div>
       </div>
 
       {/* 4 Menu Tabs */}
@@ -512,9 +552,9 @@ export function VocalWarmupDojo() {
               <div className={styles.chipGroup}>
                 <span className={styles.chipLabel}>速度:</span>
                 {[
-                  { label: "0.7x ゆっくり", val: 0.7 },
-                  { label: "0.85x 標準", val: 0.85 },
-                  { label: "1.15x 速め", val: 1.15 },
+                  { label: "0.75x ゆっくり", val: 0.75 },
+                  { label: "1.0x 標準", val: 1.0 },
+                  { label: "1.25x 速め", val: 1.25 },
                 ].map((s) => (
                   <button
                     key={s.val}
@@ -605,7 +645,11 @@ export function VocalWarmupDojo() {
                   <button
                     type="button"
                     onClick={() =>
-                      speakEnglishPhrase("Mommy made me mash my M and M's.", 0.85)
+                      playClipWithStatus(
+                        "mommy",
+                        "Mommy made me mash my M and M's.",
+                        0.95
+                      )
                     }
                     className={`${styles.actionBtn} ${styles.btnLight}`}
                   >
@@ -706,7 +750,8 @@ export function VocalWarmupDojo() {
                 <button
                   type="button"
                   onClick={() =>
-                    speakEnglishPhrase(
+                    playClipWithStatus(
+                      "new-york",
                       "Unique New York, you know you need unique New York.",
                       0.82
                     )
@@ -719,7 +764,8 @@ export function VocalWarmupDojo() {
                 <button
                   type="button"
                   onClick={() =>
-                    speakEnglishPhrase(
+                    playClipWithStatus(
+                      "new-york",
                       "Unique New York, you know you need unique New York.",
                       1.15
                     )
@@ -763,9 +809,10 @@ export function VocalWarmupDojo() {
                 <button
                   type="button"
                   onClick={() =>
-                    speakEnglishPhrase(
+                    playClipWithStatus(
+                      "red-leather-2",
                       "Red leather, yellow leather. Red leather, yellow leather.",
-                      0.8
+                      0.85
                     )
                   }
                   className={`${styles.actionBtn} ${styles.btnLight}`}
@@ -776,9 +823,10 @@ export function VocalWarmupDojo() {
                 <button
                   type="button"
                   onClick={() =>
-                    speakEnglishPhrase(
+                    playClipWithStatus(
+                      "red-leather-3",
                       "Red leather, yellow leather. Red leather, yellow leather. Red leather, yellow leather.",
-                      1.18
+                      1.15
                     )
                   }
                   className={`${styles.actionBtn} ${styles.btnLight}`}
@@ -912,7 +960,13 @@ export function VocalWarmupDojo() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => speakEnglishPhrase(vowelPhraseText, 0.78)}
+                  onClick={() =>
+                    playClipWithStatus(
+                      `scale-${selectedConsonant.c.toLowerCase()}`,
+                      vowelPhraseText,
+                      0.95
+                    )
+                  }
                   className={`${styles.actionBtn} ${styles.btnLight}`}
                 >
                   <Volume2 size={15} />
@@ -1070,7 +1124,9 @@ export function VocalWarmupDojo() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => speakEnglishPhrase(line.en, 0.85)}
+                    onClick={() =>
+                      playClipWithStatus(`mikado-${idx + 1}`, line.en, 0.95)
+                    }
                     className={`${styles.actionBtn} ${styles.btnLight}`}
                     style={{ flexShrink: 0 }}
                   >
@@ -1085,15 +1141,19 @@ export function VocalWarmupDojo() {
               <div className={styles.btnGroup}>
                 <button
                   type="button"
-                  onClick={() => speakEnglishPhrase(MIKADO_FULL_TEXT, 0.8)}
+                  onClick={() =>
+                    playClipWithStatus("mikado-full", MIKADO_FULL_TEXT, 0.85)
+                  }
                   className={`${styles.actionBtn} ${styles.btnViolet}`}
                 >
                   <Volume2 size={15} />
-                  全文をゆっくり聴く (0.8x)
+                  全文をゆっくり聴く (0.85x)
                 </button>
                 <button
                   type="button"
-                  onClick={() => speakEnglishPhrase(MIKADO_FULL_TEXT, 1.05)}
+                  onClick={() =>
+                    playClipWithStatus("mikado-full", MIKADO_FULL_TEXT, 1.05)
+                  }
                   className={`${styles.actionBtn} ${styles.btnLight}`}
                 >
                   <Volume2 size={15} />
