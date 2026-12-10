@@ -42,6 +42,19 @@ export interface UsagePattern {
 
 export const MATERIALS: MaterialItem[] = [
   {
+    id: "english-vocal-warmup",
+    title: "英語発声＆滑舌トレーニング（Vocal Warm-up）：英語版の「あえいうえおあお」＆「外郎売」",
+    subtitle:
+      "英語圏の演劇・ボイトレ定番4メニュー（The lips, the teeth... / Mommy made me... / Mah-May-Mee-Moh-Moo / 『ミカド』一息挑戦）を、ピアノ音階ガイド・メトロノーム・英語音声・タイマーつきで実践できます。",
+    category: "英語・英文法",
+    target: "中学・高校 英語（発音・音読）",
+    updatedAt: "2026-12-10",
+    href: "/materials/english-vocal-warmup",
+    featured: true,
+    featuredLabel: "音声トレーニング",
+    tags: ["英語発音", "滑舌トレーニング", "Vocal Warm-up", "ピアノ音階", "音読導入"],
+  },
+  {
     id: "j2-math-star-angles",
     title: "中2数学 図解アニメーション：星型の5つの角の和はなぜ180°？（ブーメラン型つき）",
     subtitle:

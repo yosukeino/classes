@@ -1,0 +1,852 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Progress strip */
+.progressBarRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 16px;
+  box-shadow: var(--shadow);
+}
+
+.progressText {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progressBadge {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.progressBadgeAll {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* 4 Menu Tabs */
+.menuTabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.menuTab {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.menuTab:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.menuTab:active {
+  transform: scale(0.98);
+}
+
+.menuTabTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.menuTabNum {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--navy-soft);
+  color: var(--ink-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.menuTabTitle {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.menuTabSub {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tabActiveRose {
+  border-color: #e11d48;
+  background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%);
+  box-shadow: 0 8px 20px rgba(225, 29, 72, 0.12);
+}
+
+.tabActiveRose .menuTabNum {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.tabActiveAmber {
+  border-color: #d97706;
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.13);
+}
+
+.tabActiveAmber .menuTabNum {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.tabActiveTeal {
+  border-color: #0d9488;
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.13);
+}
+
+.tabActiveTeal .menuTabNum {
+  background: #0d9488;
+  color: #ffffff;
+}
+
+.tabActiveViolet {
+  border-color: #7c3aed;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.13);
+}
+
+.tabActiveViolet .menuTabNum {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+/* Main Drill Card */
+.drillCard {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.drillHeader {
+  padding: 16px 20px;
+  background: #f8fafc;
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drillTitle {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.drillSub {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.drillBody {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Phrase Banner */
+.phraseStage {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 22px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.phraseModeLabel {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fda4af;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.phraseEn {
+  font-size: clamp(20px, 3.2vw, 29px);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.phraseJp {
+  font-size: 13.5px;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+/* Organ 3-col Grid */
+.organGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.organCard {
+  border: 2px solid var(--border);
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.organCardLit {
+  border-color: #e11d48;
+  background: #fff1f2;
+  transform: scale(1.03);
+  box-shadow: 0 8px 18px rgba(225, 29, 72, 0.16);
+}
+
+.organTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.organEmoji {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.organStep {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: var(--ink-soft);
+}
+
+.organEn {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.organJp {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #be123c;
+}
+
+.organTip {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+  line-height: 1.5;
+}
+
+/* Control Strip */
+.controlStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.btnGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease, background 0.15s ease;
+}
+
+.actionBtn:active {
+  transform: scale(0.97);
+}
+
+.btnRose {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.btnRose:hover {
+  filter: brightness(1.06);
+}
+
+.btnIndigo {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.btnIndigo:hover {
+  filter: brightness(1.06);
+}
+
+.btnAmber {
+  background: #f59e0b;
+  color: #0f172a;
+}
+
+.btnAmber:hover {
+  filter: brightness(1.04);
+}
+
+.btnTeal {
+  background: #0d9488;
+  color: #ffffff;
+}
+
+.btnTeal:hover {
+  filter: brightness(1.06);
+}
+
+.btnViolet {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.btnViolet:hover {
+  filter: brightness(1.06);
+}
+
+.btnLight {
+  background: #ffffff;
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btnLight:hover {
+  background: #f8fafc;
+}
+
+.btnDone {
+  background: #15803d;
+  color: #ffffff;
+}
+
+/* Segmented pills / speed / key selectors */
+.chipGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.chipLabel {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-right: 3px;
+}
+
+.chipBtn {
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.chipBtn:hover {
+  background: #e2e8f0;
+}
+
+.chipBtnActive {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+/* Menu 2: 9-note Arch Scale */
+.archGrid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+  padding-top: 6px;
+}
+
+.archNoteBtn {
+  border: 2px solid var(--border);
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 10px 4px;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.archNoteBtn:hover {
+  border-color: #f59e0b;
+}
+
+.archNoteLit {
+  border-color: #d97706;
+  background: #fbbf24;
+  color: #0f172a;
+  transform: scale(1.06);
+  box-shadow: 0 6px 14px rgba(217, 119, 6, 0.25);
+}
+
+.solfege {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.archNoteLit .solfege {
+  color: #451a03;
+}
+
+.syllableText {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+/* Metronome Bar */
+.metronomeBar {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 16px;
+  padding: 13px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.beatDots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.beatDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #334155;
+  transition: transform 0.08s ease, background 0.08s ease;
+}
+
+.beatDotAccent {
+  background: #fbbf24;
+  transform: scale(1.3);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+}
+
+.beatDotActive {
+  background: #34d399;
+  transform: scale(1.15);
+}
+
+.bpmText {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: #cbd5e1;
+  margin-right: 4px;
+}
+
+.bpmChip {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #cbd5e1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.bpmChipActive {
+  background: #fbbf24;
+  border-color: #fbbf24;
+  color: #0f172a;
+}
+
+/* Twisters 2-col */
+.twisterGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.twisterCard {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.twisterPhrase {
+  font-size: 18.5px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-top: 6px;
+}
+
+.twisterDesc {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Menu 3: Consonant buttons & 5-vowel tiles */
+.consonantRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.consonantBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border-strong);
+  background: #f8fafc;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.consonantBtn:hover {
+  border-color: #0d9488;
+  background: #f0fdfa;
+}
+
+.consonantBtnActive {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 5px 14px rgba(13, 148, 136, 0.25);
+}
+
+.tipBanner {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #115e59;
+  line-height: 1.55;
+}
+
+.vowelGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vowelTile {
+  border: 2px solid var(--border);
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 14px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.14s ease;
+}
+
+.vowelTile:hover {
+  border-color: #0d9488;
+}
+
+.vowelTileLit {
+  border-color: #0d9488;
+  background: #0d9488;
+  color: #ffffff;
+  transform: scale(1.05);
+  box-shadow: 0 8px 18px rgba(13, 148, 136, 0.28);
+}
+
+.vowelBig {
+  font-size: 22px;
+  font-weight: 900;
+  margin-top: 3px;
+}
+
+.vowelKana {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0f766e;
+  margin-top: 2px;
+}
+
+.vowelTileLit .vowelKana,
+.vowelTileLit .solfege,
+.vowelTileLit .vowelIpa {
+  color: #ccfbf1;
+}
+
+.vowelIpa {
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--muted);
+}
+
+/* Menu 4: Mikado One-Breath Stopwatch & Lines */
+.timerBar {
+  background: linear-gradient(135deg, #2e1065 0%, #0f172a 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.timerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.timerIconBox {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(167, 139, 250, 0.18);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ddd6fe;
+}
+
+.timerLabel {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #c4b5fd;
+}
+
+.timerValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.bestBadge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.mikadoStack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mikadoRow {
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+  border-radius: 13px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mikadoEn {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.mikadoJp {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.mikadoFocus {
+  font-size: 12px;
+  font-weight: 800;
+  color: #6d28d9;
+  margin-top: 3px;
+}
+
+.checkOptions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.checkOptions label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.checkOptions input {
+  width: 15px;
+  height: 15px;
+  accent-color: #7c3aed;
+}
+
+/* Color spans for consonant highlights */
+.hlRose {
+  color: #e11d48;
+  font-weight: 900;
+}
+
+.hlRoseLine {
+  color: #e11d48;
+  font-weight: 900;
+  text-decoration: underline;
+  text-decoration-color: #fda4af;
+  text-decoration-thickness: 2px;
+}
+
+.hlBlueLine {
+  color: #2563eb;
+  font-weight: 900;
+  text-decoration: underline;
+  text-decoration-color: #93c5fd;
+  text-decoration-thickness: 2px;
+}
+
+.hlAmberLine {
+  color: #d97706;
+  font-weight: 900;
+  text-decoration: underline;
+  text-decoration-color: #fcd34d;
+  text-decoration-thickness: 2px;
+}
+
+.hlCyan {
+  color: #0891b2;
+  font-weight: 900;
+}
+
+.hlIndigo {
+  color: #4f46e5;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .menuTabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .organGrid,
+  .twisterGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .mikadoRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .archGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .vowelGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
