@@ -6,6 +6,7 @@ import {
   ChevronRight,
   Eye,
   Pause,
+  PenTool,
   Play,
   RotateCcw,
   Shuffle,
@@ -196,6 +197,22 @@ const HEPT_STEPS = [
   },
 ];
 
+const STROKE_SEQUENCE: Array<{
+  from: HeptKey;
+  to: HeptKey;
+  fromNum: number;
+  toNum: number;
+  note: string;
+}> = [
+  { from: "A", to: "D", fromNum: 1, toNum: 4, note: "1(A) → 4(D)：ほぼ真下に近い急角度！" },
+  { from: "D", to: "G", fromNum: 4, toNum: 7, note: "4(D) → 7(G)：鋭く折り返して左上へ" },
+  { from: "G", to: "C", fromNum: 7, toNum: 3, note: "7(G) → 3(C)：中心をかすめて右へ" },
+  { from: "C", to: "F", fromNum: 3, toNum: 6, note: "3(C) → 6(F)：ここは真横の水平線！" },
+  { from: "F", to: "B", fromNum: 6, toNum: 2, note: "6(F) → 2(B)：鋭く折り返して右上へ" },
+  { from: "B", to: "E", fromNum: 2, toNum: 5, note: "2(B) → 5(E)：中心をかすめて左下へ" },
+  { from: "E", to: "A", fromNum: 5, toNum: 1, note: "5(E) → 1(A)：元のAに戻って完成！" },
+];
+
 export function HeptagramPanel() {
   const [pts, setPts] = useState<Record<HeptKey, Pt>>(makeRegularHeptagram);
   const [lopsidedIdx, setLopsidedIdx] = useState(0);
@@ -204,6 +221,9 @@ export function HeptagramPanel() {
   const [playing, setPlaying] = useState(false);
   const [showDegrees, setShowDegrees] = useState(true);
   const [draggingKey, setDraggingKey] = useState<HeptKey | null>(null);
+  const [drawActive, setDrawActive] = useState(false);
+  const [drawProgress, setDrawProgress] = useState(0); // 0..7 strokes
+  const [drawTrigger, setDrawTrigger] = useState(0);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   const prevStepRef = useRef(step);
@@ -239,6 +259,26 @@ export function HeptagramPanel() {
     const timer = setTimeout(() => setStep((s) => Math.min(5, s + 1)), delay);
     return () => clearTimeout(timer);
   }, [playing, step]);
+
+  // One-stroke drawing animation (0 -> 7 strokes smoothly)
+  useEffect(() => {
+    if (!drawActive) return;
+    let rafId = 0;
+    const totalMs = 5200;
+    const startTime = performance.now();
+    setDrawProgress(0);
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const p = Math.min(7, (elapsed / totalMs) * 7);
+      setDrawProgress(p);
+      if (p < 7) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [drawActive, drawTrigger]);
 
   const geo = useMemo(() => {
     const { A, B, C, D, E, F, G } = pts;
@@ -346,6 +386,7 @@ export function HeptagramPanel() {
   );
 
   const handleTogglePlay = () => {
+    setDrawActive(false);
     if (playing) {
       setPlaying(false);
     } else {
@@ -353,6 +394,18 @@ export function HeptagramPanel() {
       setPlaying(true);
     }
   };
+
+  const handleStartDrawDemo = () => {
+    setPlaying(false);
+    setStep(0);
+    setDrawActive(true);
+    setDrawTrigger((n) => n + 1);
+  };
+
+  const currentStrokeIdx = Math.min(6, Math.floor(drawProgress));
+  const currentStrokeFrac = Math.min(1, Math.max(0, drawProgress - currentStrokeIdx));
+  const currentStrokeInfo = STROKE_SEQUENCE[currentStrokeIdx];
+  const drawFinished = drawActive && drawProgress >= 7;
 
   const t1 = step > 1 ? 1 : step === 1 ? animT : 0; // D, G -> H
   const t2 = step > 2 ? 1 : step === 2 ? animT : 0; // (D+G at H), C -> Q
@@ -378,8 +431,27 @@ export function HeptagramPanel() {
           <div className={styles.stageTools}>
             <button
               type="button"
+              className={`${styles.toolChip} ${
+                drawActive ? styles.toolChipActive : ""
+              }`}
+              onClick={
+                drawActive && !drawFinished
+                  ? () => setDrawActive(false)
+                  : handleStartDrawDemo
+              }
+            >
+              <PenTool size={13} />
+              {drawActive
+                ? drawFinished
+                  ? "もう一度描く"
+                  : "描き順を止める"
+                : "一筆書きのお手本"}
+            </button>
+            <button
+              type="button"
               className={styles.toolChip}
               onClick={() => {
+                setDrawActive(false);
                 const nextIdx = (lopsidedIdx + 1) % LOPSIDED_HEPT_PRESETS.length;
                 setLopsidedIdx(nextIdx);
                 setPts(LOPSIDED_HEPT_PRESETS[nextIdx]);
@@ -391,7 +463,10 @@ export function HeptagramPanel() {
             <button
               type="button"
               className={styles.toolChip}
-              onClick={() => setPts(makeRegularHeptagram())}
+              onClick={() => {
+                setDrawActive(false);
+                setPts(makeRegularHeptagram());
+              }}
             >
               <RotateCcw size={13} />
               きれいに戻す
@@ -420,8 +495,109 @@ export function HeptagramPanel() {
             role="img"
             aria-label="七芒星（7つの先端の角の和が180度になる）アニメーション図解"
           >
+            {/* Guide Circle & One-Stroke Drawing Overlay */}
+            {drawActive && (
+              <g>
+                <circle
+                  cx={CENTER.x}
+                  cy={CENTER.y}
+                  r={BASE_R}
+                  fill="none"
+                  stroke="#94a3b8"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 5"
+                  opacity="0.65"
+                />
+                <circle cx={CENTER.x} cy={CENTER.y} r="3" fill="#94a3b8" opacity="0.65" />
+
+                {/* Faint blueprint of all 7 edges */}
+                {STROKE_SEQUENCE.map((st, idx) => (
+                  <line
+                    key={`bp-${idx}`}
+                    x1={geo[st.from].x}
+                    y1={geo[st.from].y}
+                    x2={geo[st.to].x}
+                    y2={geo[st.to].y}
+                    stroke="#cbd5e1"
+                    strokeWidth="1.5"
+                    strokeDasharray="4 4"
+                  />
+                ))}
+
+                {/* Animated strokes drawn sequentially */}
+                {STROKE_SEQUENCE.map((st, idx) => {
+                  const localT = Math.min(1, Math.max(0, drawProgress - idx));
+                  if (localT <= 0) return null;
+                  const p1 = geo[st.from];
+                  const p2 = geo[st.to];
+                  const curX = lerp(p1.x, p2.x, localT);
+                  const curY = lerp(p1.y, p2.y, localT);
+                  const isCurrent = idx === currentStrokeIdx && !drawFinished;
+                  return (
+                    <g key={`draw-${idx}`}>
+                      <line
+                        x1={p1.x}
+                        y1={p1.y}
+                        x2={curX}
+                        y2={curY}
+                        stroke={isCurrent ? "#7c3aed" : "#1e293b"}
+                        strokeWidth={isCurrent ? 3.8 : 2.6}
+                        strokeLinecap="round"
+                      />
+                      {isCurrent && (
+                        <circle
+                          cx={curX}
+                          cy={curY}
+                          r="7"
+                          fill="#7c3aed"
+                          stroke="#ffffff"
+                          strokeWidth="2.2"
+                        />
+                      )}
+                    </g>
+                  );
+                })}
+
+                {/* Bottom live stroke guide caption */}
+                <g>
+                  <rect
+                    x="48"
+                    y="386"
+                    width="464"
+                    height="56"
+                    rx="12"
+                    fill="#f5f3ff"
+                    stroke="#c4b5fd"
+                    strokeWidth="1.5"
+                  />
+                  <text
+                    x="280"
+                    y="409"
+                    textAnchor="middle"
+                    fontSize="13.5"
+                    fontWeight="900"
+                    fill="#5b21b6"
+                  >
+                    {drawFinished
+                      ? "完成！ 2つ飛ばし（＋3ずつ）：1→4→7→3→6→2→5→1"
+                      : `描き順 (${currentStrokeIdx + 1}/7)：${currentStrokeInfo.note}`}
+                  </text>
+                  <text
+                    x="280"
+                    y="429"
+                    textAnchor="middle"
+                    fontSize="11.5"
+                    fontWeight="700"
+                    fill="#475569"
+                  >
+                    コツ：円周に7点（上1・右3・左3）を打ち、毎回「中心のすぐ脇」をかすめて反対側へ！
+                  </text>
+                </g>
+              </g>
+            )}
+
             {/* Active Triangle Highlights per Step */}
-            {step === 1 && (
+            {!drawActive && step === 1 && (
               <polygon
                 points={`${geo.H.x},${geo.H.y} ${geo.D.x},${geo.D.y} ${geo.G.x},${geo.G.y}`}
                 fill="rgba(245, 158, 11, 0.14)"
@@ -430,7 +606,7 @@ export function HeptagramPanel() {
                 strokeLinejoin="round"
               />
             )}
-            {step === 2 && (
+            {!drawActive && step === 2 && (
               <polygon
                 points={`${geo.H.x},${geo.H.y} ${geo.Q.x},${geo.Q.y} ${geo.C.x},${geo.C.y}`}
                 fill="rgba(16, 185, 129, 0.15)"
@@ -439,7 +615,7 @@ export function HeptagramPanel() {
                 strokeLinejoin="round"
               />
             )}
-            {step === 3 && (
+            {!drawActive && step === 3 && (
               <polygon
                 points={`${geo.I.x},${geo.I.y} ${geo.E.x},${geo.E.y} ${geo.B.x},${geo.B.y}`}
                 fill="rgba(37, 99, 235, 0.14)"
@@ -448,7 +624,7 @@ export function HeptagramPanel() {
                 strokeLinejoin="round"
               />
             )}
-            {step === 4 && (
+            {!drawActive && step === 4 && (
               <polygon
                 points={`${geo.I.x},${geo.I.y} ${geo.P.x},${geo.P.y} ${geo.F.x},${geo.F.y}`}
                 fill="rgba(6, 182, 212, 0.15)"
@@ -457,7 +633,7 @@ export function HeptagramPanel() {
                 strokeLinejoin="round"
               />
             )}
-            {step === 5 && (
+            {!drawActive && step === 5 && (
               <polygon
                 points={`${geo.A.x},${geo.A.y} ${geo.P.x},${geo.P.y} ${geo.Q.x},${geo.Q.y}`}
                 fill="rgba(250, 204, 21, 0.28)"
@@ -468,54 +644,56 @@ export function HeptagramPanel() {
             )}
 
             {/* 7 Edges of {7/3} Heptagram */}
-            {(
-              [
-                [geo.A, geo.D],
-                [geo.D, geo.G],
-                [geo.G, geo.C],
-                [geo.C, geo.F],
-                [geo.F, geo.B],
-                [geo.B, geo.E],
-                [geo.E, geo.A],
-              ] as Array<[Pt, Pt]>
-            ).map(([p1, p2], idx) => (
-              <line
-                key={idx}
-                x1={p1.x}
-                y1={p1.y}
-                x2={p2.x}
-                y2={p2.y}
-                stroke="#1e293b"
-                strokeWidth={step === 0 ? 2.2 : 1.7}
-                strokeOpacity={step === 0 ? 0.92 : 0.42}
-                strokeLinecap="round"
-              />
-            ))}
+            {!drawActive &&
+              (
+                [
+                  [geo.A, geo.D],
+                  [geo.D, geo.G],
+                  [geo.G, geo.C],
+                  [geo.C, geo.F],
+                  [geo.F, geo.B],
+                  [geo.B, geo.E],
+                  [geo.E, geo.A],
+                ] as Array<[Pt, Pt]>
+              ).map(([p1, p2], idx) => (
+                <line
+                  key={idx}
+                  x1={p1.x}
+                  y1={p1.y}
+                  x2={p2.x}
+                  y2={p2.y}
+                  stroke="#1e293b"
+                  strokeWidth={step === 0 ? 2.2 : 1.7}
+                  strokeOpacity={step === 0 ? 0.92 : 0.42}
+                  strokeLinecap="round"
+                />
+              ))}
 
             {/* Original 7 Tip Wedges */}
-            {(
-              [
-                { k: "A", pt: geo.A, arc: geo.arcA, movedAt: 99 },
-                { k: "B", pt: geo.B, arc: geo.arcB, movedAt: 3 },
-                { k: "C", pt: geo.C, arc: geo.arcC, movedAt: 2 },
-                { k: "D", pt: geo.D, arc: geo.arcD, movedAt: 1 },
-                { k: "E", pt: geo.E, arc: geo.arcE, movedAt: 3 },
-                { k: "F", pt: geo.F, arc: geo.arcF, movedAt: 4 },
-                { k: "G", pt: geo.G, arc: geo.arcG, movedAt: 1 },
-              ] as const
-            ).map(({ k, pt, arc, movedAt }) => (
-              <path
-                key={k}
-                d={wedgePath(pt.x, pt.y, wedgeR, arc.start, arc.sweep)}
-                fill={HEPT_COLORS[k]}
-                fillOpacity={step >= movedAt ? 0.25 : 0.82}
-                stroke={HEPT_COLORS[k]}
-                strokeWidth="1.1"
-              />
-            ))}
+            {!drawActive &&
+              (
+                [
+                  { k: "A", pt: geo.A, arc: geo.arcA, movedAt: 99 },
+                  { k: "B", pt: geo.B, arc: geo.arcB, movedAt: 3 },
+                  { k: "C", pt: geo.C, arc: geo.arcC, movedAt: 2 },
+                  { k: "D", pt: geo.D, arc: geo.arcD, movedAt: 1 },
+                  { k: "E", pt: geo.E, arc: geo.arcE, movedAt: 3 },
+                  { k: "F", pt: geo.F, arc: geo.arcF, movedAt: 4 },
+                  { k: "G", pt: geo.G, arc: geo.arcG, movedAt: 1 },
+                ] as const
+              ).map(({ k, pt, arc, movedAt }) => (
+                <path
+                  key={k}
+                  d={wedgePath(pt.x, pt.y, wedgeR, arc.start, arc.sweep)}
+                  fill={HEPT_COLORS[k]}
+                  fillOpacity={step >= movedAt ? 0.25 : 0.82}
+                  stroke={HEPT_COLORS[k]}
+                  strokeWidth="1.1"
+                />
+              ))}
 
             {/* Right Chain Step 1: D & G fly to H (∠DHC) */}
-            {step === 1 && (
+            {!drawActive && step === 1 && (
               <>
                 <path
                   d={wedgePath(
@@ -714,41 +892,43 @@ export function HeptagramPanel() {
             )}
 
             {/* Key Interior Intersection Points H, Q, I, P */}
-            {(
-              [
-                { id: "H", pt: geo.H, dx: 14, dy: -8, active: step === 1 || step === 2 },
-                { id: "Q", pt: geo.Q, dx: 15, dy: 14, active: step >= 2 },
-                { id: "I", pt: geo.I, dx: -14, dy: -8, active: step === 3 || step === 4 },
-                { id: "P", pt: geo.P, dx: -15, dy: 14, active: step >= 4 },
-              ] as const
-            ).map(({ id, pt, dx, dy, active }) => (
-              <g key={id} opacity={active || step === 5 ? 1 : 0.45}>
-                <circle
-                  cx={pt.x}
-                  cy={pt.y}
-                  r={active ? 4.8 : 3.2}
-                  fill={step === 5 && (id === "P" || id === "Q") ? "#d97706" : "#0f172a"}
-                  stroke="#ffffff"
-                  strokeWidth="1.4"
-                />
-                <text
-                  x={pt.x + dx}
-                  y={pt.y + dy}
-                  textAnchor="middle"
-                  fontSize="13"
-                  fontWeight="900"
-                  fill="#0f172a"
-                  stroke="#ffffff"
-                  strokeWidth="3.5"
-                  paintOrder="stroke"
-                >
-                  {id}
-                </text>
-              </g>
-            ))}
+            {!drawActive &&
+              (
+                [
+                  { id: "H", pt: geo.H, dx: 14, dy: -8, active: step === 1 || step === 2 },
+                  { id: "Q", pt: geo.Q, dx: 15, dy: 14, active: step >= 2 },
+                  { id: "I", pt: geo.I, dx: -14, dy: -8, active: step === 3 || step === 4 },
+                  { id: "P", pt: geo.P, dx: -15, dy: 14, active: step >= 4 },
+                ] as const
+              ).map(({ id, pt, dx, dy, active }) => (
+                <g key={id} opacity={active || step === 5 ? 1 : 0.45}>
+                  <circle
+                    cx={pt.x}
+                    cy={pt.y}
+                    r={active ? 4.8 : 3.2}
+                    fill={step === 5 && (id === "P" || id === "Q") ? "#d97706" : "#0f172a"}
+                    stroke="#ffffff"
+                    strokeWidth="1.4"
+                  />
+                  <text
+                    x={pt.x + dx}
+                    y={pt.y + dy}
+                    textAnchor="middle"
+                    fontSize="13"
+                    fontWeight="900"
+                    fill="#0f172a"
+                    stroke="#ffffff"
+                    strokeWidth="3.5"
+                    paintOrder="stroke"
+                  >
+                    {id}
+                  </text>
+                </g>
+              ))}
 
             {/* Optional Degree Labels at outer tips */}
-            {showDegrees &&
+            {!drawActive &&
+              showDegrees &&
               HEPT_KEYS.map((k) => {
                 const pt = geo[k];
                 const arc = geo[`arc${k}` as const];
@@ -778,9 +958,9 @@ export function HeptagramPanel() {
               })}
 
             {/* Draggable Outer Vertices A–G */}
-            {HEPT_KEYS.map((k) => {
+            {HEPT_KEYS.map((k, idx) => {
               const pt = geo[k];
-              const lp = labelPos(pt, 21);
+              const lp = labelPos(pt, drawActive ? 25 : 21);
               return (
                 <g
                   key={k}
@@ -789,6 +969,7 @@ export function HeptagramPanel() {
                     e.currentTarget.setPointerCapture(e.pointerId);
                     setDraggingKey(k);
                     setPlaying(false);
+                    setDrawActive(false);
                   }}
                 >
                   <circle cx={pt.x} cy={pt.y} r="17" fill="transparent" />
@@ -804,11 +985,11 @@ export function HeptagramPanel() {
                     x={lp.x}
                     y={lp.y + 5}
                     textAnchor="middle"
-                    fontSize="15"
+                    fontSize={drawActive ? "13.5" : "15"}
                     fontWeight="900"
                     fill="#0f172a"
                   >
-                    {k}
+                    {drawActive ? `${idx + 1}(${k})` : k}
                   </text>
                 </g>
               );
@@ -907,8 +1088,9 @@ export function HeptagramPanel() {
             <button
               type="button"
               className={styles.stepNavBtn}
-              disabled={step === 0}
+              disabled={step === 0 && !drawActive}
               onClick={() => {
+                setDrawActive(false);
                 setPlaying(false);
                 setStep((s) => Math.max(0, s - 1));
               }}
@@ -919,8 +1101,9 @@ export function HeptagramPanel() {
             <button
               type="button"
               className={styles.stepNavBtn}
-              disabled={step === 5}
+              disabled={step === 5 && !drawActive}
               onClick={() => {
+                setDrawActive(false);
                 setPlaying(false);
                 setStep((s) => Math.min(5, s + 1));
               }}
@@ -936,11 +1119,12 @@ export function HeptagramPanel() {
                 key={s}
                 type="button"
                 onClick={() => {
+                  setDrawActive(false);
                   setPlaying(false);
                   setStep(s);
                 }}
                 className={`${styles.stepDotBtn} ${
-                  step === s ? styles.stepDotBtnActive : ""
+                  !drawActive && step === s ? styles.stepDotBtnActive : ""
                 }`}
               >
                 {s === 0 ? "問題" : `S${s}`}
@@ -990,6 +1174,7 @@ export function HeptagramPanel() {
                   key={item.step}
                   type="button"
                   onClick={() => {
+                    setDrawActive(false);
                     setPlaying(false);
                     setStep(item.step);
                   }}
