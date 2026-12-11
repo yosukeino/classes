@@ -12,8 +12,9 @@ import {
   Sparkles,
 } from "lucide-react";
 import styles from "./StarAnglesExplorer.module.css";
+import { HeptagramPanel } from "./HeptagramPanel";
 
-type ExplorerTab = "star" | "boomerang";
+type ExplorerTab = "star" | "heptagram" | "boomerang";
 
 interface Pt {
   x: number;
@@ -559,7 +560,7 @@ export function StarAnglesExplorer() {
 
   return (
     <div className={styles.shell}>
-      {/* Top 2-Mode Switcher (Point 3 Star & Point 2 Boomerang) */}
+      {/* Top 3-Mode Switcher (Pentagram, Heptagram, Boomerang) */}
       <div className={styles.modeTabs} role="tablist" aria-label="図形パターン切替">
         <button
           type="button"
@@ -579,8 +580,32 @@ export function StarAnglesExplorer() {
             </svg>
           </span>
           <div>
-            <div className={styles.modeTabBadge}>ポイント3｜メイン図解</div>
-            <div className={styles.modeTabTitle}>星型の5つの角の和 ＝ 180°</div>
+            <div className={styles.modeTabBadge}>ポイント3｜五芒星</div>
+            <div className={styles.modeTabTitle}>星型（5つの角）＝ 180°</div>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "heptagram"}
+          onClick={() => {
+            setActiveTab("heptagram");
+            setStarPlaying(false);
+            setBoomPlaying(false);
+          }}
+          className={`${styles.modeTab} ${
+            activeTab === "heptagram" ? styles.modeTabActiveViolet : ""
+          }`}
+        >
+          <span className={styles.modeTabIcon} aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <polygon points="12 2 14.2 8.2 20.6 6.2 16.5 11.6 20.6 17.4 14.2 15.6 12 22 9.8 15.6 3.4 17.4 7.5 11.6 3.4 6.2 9.8 8.2 12 2" />
+            </svg>
+          </span>
+          <div>
+            <div className={styles.modeTabBadge}>応用｜七芒星 {"{7/3}"}</div>
+            <div className={styles.modeTabTitle}>七芒星（7つの角）＝ 180°</div>
           </div>
         </button>
 
@@ -1174,7 +1199,10 @@ export function StarAnglesExplorer() {
         </div>
       )}
 
-      {/* ================= TAB 2: BOOMERANG SHAPE (POINT 2) ================= */}
+      {/* ================= TAB 2: HEPTAGRAM (7-POINTED STAR 180°) ================= */}
+      {activeTab === "heptagram" && <HeptagramPanel />}
+
+      {/* ================= TAB 3: BOOMERANG SHAPE (POINT 2) ================= */}
       {activeTab === "boomerang" && (
         <div className={styles.workspace}>
           {/* Left: Boomerang Animated SVG */}

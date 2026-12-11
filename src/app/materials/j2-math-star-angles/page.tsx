@@ -6,31 +6,34 @@ import { QrShareButton } from "@/components/QrShareButton";
 
 export const metadata: Metadata = {
   title:
-    "星型の5つの角の和はなぜ180°？アニメーション図解（ブーメラン型つき）｜中学2年 数学｜教材保管庫",
+    "星型（五芒星・七芒星）の角の和はなぜ180°？アニメーション図解（ブーメラン型つき）｜中学2年 数学｜教材保管庫",
   description:
-    "星型五角形の先端5つの角の和が必ず180°になる理由と、ブーメラン型のくぼみの角が先端3つの角の和になる理由を、外角の定理の角移動アニメーションと頂点ドラッグで体感できる中学2年数学教材。",
+    "星型五角形（五芒星）の5つの角の和と、鋭い七芒星{7/3}の7つの角の和がどちらも必ず180°になる理由を、外角の定理の角移動アニメーションと頂点ドラッグで体感できる中学2年数学教材。ブーメラン型も収録。",
 };
 
 const FORMULA_CARDS = [
   {
-    name: "外角の定理（スリッパの法則）",
-    badge: "すべてのカギ！",
+    name: "星型五角形・五芒星（ポイント3）",
+    badge: "5つの角の和 ＝ 180°",
     badgeClass: "badge-blue",
-    formula: "三角形の1つの外角 ＝ 隣り合わない2つの内角の和",
-    desc: "2つの角を「外側の1か所」にまとめて引っ越しさせるワザです。星型もブーメラン型も、この定理を2回使うだけで解けます！",
+    formula:
+      "① △BDF：∠B＋∠D＝∠AFG\n② △CEG：∠C＋∠E＝∠AGF\n③ △AFG：∠A＋∠AFG＋∠AGF＝180°",
+    desc: "外角の定理を左右1回ずつ（計2回）使うと、5つの角がすべて1つの三角形 △AFG に集まり、どんな形でも合計180°になります。",
   },
   {
-    name: "星型五角形（ポイント3）",
-    badge: "5つの角の和 ＝ 180°",
+    name: "鋭い七芒星 {7/3}（応用・定番入試問題）",
+    badge: "7つの角の和 ＝ 180°",
     badgeClass: "badge-teal",
-    formula: "① △BDF：∠B＋∠D＝∠AFG\n② △CEG：∠C＋∠E＝∠AGF\n③ △AFG：∠A＋∠AFG＋∠AGF＝180°",
-    desc: "どんなにゆがんだ星型でも、5つの角がすべて1つの三角形 △AFG に集まるため、合計は必ず180°になります。",
+    formula:
+      "右リレー：∠D＋∠G＝∠DHC → ＋∠C＝∠AQP\n左リレー：∠B＋∠E＝∠EIF → ＋∠F＝∠APQ\n△APQ：∠A＋∠AQP＋∠APQ＝180°",
+    desc: "頂点を2つ飛ばしで結ぶ七芒星では、外角の定理を左右2回ずつリレーすると7つすべてが △APQ に集合！（※1つ飛ばしのふっくらした七芒星 {7/2} の和は 540° なので注意！）",
   },
   {
     name: "ブーメラン型（ポイント2）",
     badge: "くぼみの角 x ＝ 3つの角の和",
     badgeClass: "badge-gray",
-    formula: "① 辺BDを延長して交点Eをつくる\n② △ABE：∠a＝∠A＋∠B\n③ △EDC：∠x＝∠a＋∠C＝∠A＋∠B＋∠C",
+    formula:
+      "① 辺BDを延長して交点Eをつくる\n② △ABE：∠a＝∠A＋∠B\n③ △EDC：∠x＝∠a＋∠C＝∠A＋∠B＋∠C",
     desc: "補助線を1本引いて2つの三角形に分け、外角の定理を2連続で使うと「先端3つをぜんぶ足す」公式が導けます。",
   },
 ];
@@ -50,17 +53,15 @@ export default function J2MathStarAnglesPage() {
         <div className="hero-kicker">
           <Sparkles size={14} /> 中2数学・図形の調べ方｜アニメーション図解教材
         </div>
-        <h1>星型の5つの角の和はなぜ180°？</h1>
+        <h1>五芒星・七芒星の角の和はなぜ180°？</h1>
         <p>
-          バラバラに見える星型の5つの角が、三角形の「外角の定理」で1つの三角形{" "}
-          <strong>△AFG</strong> に集まる様子をアニメーションで体感できます。
-          頂点 A〜E を自由に動かして、いびつな星型でも必ず180°になることを確かめよう！
-          （<strong>ブーメラン型・ポイント2</strong> も上のタブで切り替えられます）
+          バラバラに見える星型の先端の角が、三角形の「外角の定理」リレーでたった1つの三角形に集まる様子をアニメーションで体感できます。
+          <strong>五芒星（5角＝180°）</strong>・<strong>七芒星（7角＝180°）</strong>・<strong>ブーメラン型</strong>を上のタブで切り替え、頂点をドラッグしてゆがめても和が変わらないことを確かめよう！
         </p>
         <div className="hero-actions">
           <QrShareButton
             label="生徒用QRコードを表示"
-            description="カメラで読み取ると、このアニメーション図解を手元のスマホ・タブレットで操作できます。"
+            description="カメラで読み取ると、五芒星・七芒星・ブーメラン型のアニメーション図解を手元のスマホ・タブレットで操作できます。"
           />
         </div>
       </section>
@@ -74,30 +75,30 @@ export default function J2MathStarAnglesPage() {
           授業で見せるときの3ステップ
         </h2>
         <span className="section-sub">
-          黒板の静止図だけでは見落としやすい「2つの三角形」を順番に浮かび上がらせます
+          五芒星で仕組みをつかんだ直後に七芒星を見せると、「同じワザで解ける！」と一気に理解が深まります
         </span>
       </div>
 
       <section className="steps-grid">
         <div className="step-card">
           <span className="step-num">STEP 1</span>
-          <div className="step-title">「アニメ再生」で角の引っ越しを見る</div>
+          <div className="step-title">五芒星で「外角で集める」発想をつかむ</div>
           <p className="step-desc">
-            △BDF の ∠B・∠D が F へ、△CEG の ∠C・∠E が G へ飛んで合体する動きを見せると、「外角の定理で1つの三角形に集める」発想が一瞬で伝わります。
+            △BDF の ∠B・∠D が F へ、△CEG の ∠C・∠E が G へ飛んで合体する動きを見せ、「1つの三角形に集める」感覚をつかみます。
           </p>
         </div>
         <div className="step-card">
           <span className="step-num">STEP 2</span>
-          <div className="step-title">「いびつな星にする」で本質を確かめる</div>
+          <div className="step-title">七芒星で「外角リレー2連続」を体験</div>
           <p className="step-desc">
-            「きれいな星だから 36°×5＝180° なのでは？」という疑問に対し、頂点をぐにゃっと動かしても合計が180°のまま変わらないことをライブで実演できます。
+            上のタブを「七芒星（7つの角）＝180°」へ切替！右で2回・左で2回、外角の定理をリレーするだけで7つすべてが △APQ に集まる快感を体感できます。
           </p>
         </div>
         <div className="step-card">
           <span className="step-num">STEP 3</span>
-          <div className="step-title">「ブーメラン型」タブと並べて共通点を確認</div>
+          <div className="step-title">「いびつな星」と「ブーメラン型」で定着</div>
           <p className="step-desc">
-            上のタブでポイント2（ブーメラン型）に切り替えると、どちらも「三角形の外角の定理を2回つなげる」同じ仕組みだと整理できます。
+            頂点をぐにゃっと動かしても合計が180°のまま変わらないことを実演し、同じ「外角の定理リレー」を使うブーメラン型（ポイント2）とも結びつけます。
           </p>
         </div>
       </section>
