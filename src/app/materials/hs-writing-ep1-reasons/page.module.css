@@ -274,6 +274,32 @@
   color: var(--ink);
 }
 
+.rightActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.printBarBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--navy);
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.printBarBtn:hover {
+  background: #0f172a;
+}
+
 /* Question Tabs */
 .qTabs {
   display: grid;
@@ -1056,4 +1082,123 @@
   .flowGrid {
     grid-template-columns: 1fr;
   }
+}
+
+/* =====================================================================
+   A4 Print Worksheet Layout (~80% Student Answer Space, ~20% Prompts Only)
+   Printable area on A4 portrait with 9mm top/bottom & 10mm left/right margin:
+   190mm x 279mm -> Target height: 274mm (guaranteed single A4 page)
+   ===================================================================== */
+.printSheet {
+  width: 100%;
+  height: 274mm;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  color: #000000;
+  background: #ffffff;
+}
+
+.printHeader {
+  height: 7mm;
+  margin-bottom: 2.5mm;
+  padding-bottom: 1.5mm;
+  border-bottom: 1.2pt solid #1e293b;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8mm;
+  flex-shrink: 0;
+}
+
+.printTitle {
+  font-size: 10.5pt;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #0f172a;
+}
+
+.printMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 5mm;
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.printQuestions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.8mm;
+  min-height: 0;
+}
+
+.printQuestionBlock {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  break-inside: avoid;
+}
+
+/* Strictly problem statement only — uniform single line across all 5 questions */
+.printPromptRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 2mm;
+  padding: 0 0.5mm 1.2mm;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.printQNum {
+  display: inline-block;
+  font-size: 8pt;
+  font-weight: 800;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.4mm 1.8mm;
+  border-radius: 1.2mm;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.printPromptEn {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9pt;
+  font-weight: 800;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.printPromptJa {
+  font-size: 7pt;
+  color: #475569;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ~83% of each question block (~80% of entire A4 page): spacious 4-line writing area */
+.printAnswerBox {
+  flex: 1;
+  border: 1pt solid #334155;
+  border-radius: 1.8mm;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.printLine,
+.printLineLast {
+  flex: 1;
+  width: 100%;
+}
+
+.printLine {
+  border-bottom: 0.6pt solid #cbd5e1;
 }

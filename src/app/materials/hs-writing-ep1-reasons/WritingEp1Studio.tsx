@@ -13,6 +13,7 @@ import {
   Lightbulb,
   MessageSquare,
   PenTool,
+  Printer,
   RotateCcw,
   Sparkles,
   Wrench,
@@ -531,6 +532,7 @@ export function WritingEp1Studio() {
 
   return (
     <>
+      <div className="print-hide">
       {/* Candid Strategy Callout */}
       <div className={styles.scopeCallout}>
         <strong>この講座の設計方針（英検2級リベンジ生向け）：</strong>
@@ -672,13 +674,23 @@ export function WritingEp1Studio() {
           </button>
         </div>
 
-        <button
-          type="button"
-          className={styles.listToggleBtn}
-          onClick={() => setShowAllExercises((prev) => !prev)}
-        >
-          {showAllExercises ? "1問ずつタブ表示に戻す" : "全5問を一覧で並べる"}
-        </button>
+        <div className={styles.rightActions}>
+          <button
+            type="button"
+            className={styles.printBarBtn}
+            onClick={() => window.print()}
+          >
+            <Printer size={15} />
+            A4プリントを一発印刷
+          </button>
+          <button
+            type="button"
+            className={styles.listToggleBtn}
+            onClick={() => setShowAllExercises((prev) => !prev)}
+          >
+            {showAllExercises ? "1問ずつタブ表示に戻す" : "全5問を一覧で並べる"}
+          </button>
+        </div>
       </div>
 
       {/* Question Selector Tabs */}
@@ -1071,6 +1083,40 @@ export function WritingEp1Studio() {
           </article>
         ))}
       </section>
+      </div>
+
+      {/* PRINT-ONLY A4 WORKSHEET (~80% student writing area, ~20% prompts only) */}
+      <div className="print-sheet-only">
+        <section className={styles.printSheet} aria-label="A4印刷用演習プリント">
+          <header className={styles.printHeader}>
+            <h1 className={styles.printTitle}>
+              英作文特訓 Ep.1「理由を述べる」演習プリント
+            </h1>
+            <div className={styles.printMeta}>
+              <span>日付：　　 / 　　</span>
+              <span>氏名：　　　　　　　　　　　　</span>
+            </div>
+          </header>
+
+          <div className={styles.printQuestions}>
+            {EXERCISES.map((ex) => (
+              <div key={ex.id} className={styles.printQuestionBlock}>
+                <div className={styles.printPromptRow}>
+                  <span className={styles.printQNum}>{ex.num}</span>
+                  <span className={styles.printPromptEn}>{ex.promptEn}</span>
+                  <span className={styles.printPromptJa}>（{ex.promptJa}）</span>
+                </div>
+                <div className={styles.printAnswerBox}>
+                  <div className={styles.printLine} />
+                  <div className={styles.printLine} />
+                  <div className={styles.printLine} />
+                  <div className={styles.printLineLast} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
     </>
   );
 }

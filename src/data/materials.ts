@@ -45,14 +45,14 @@ export const MATERIALS: MaterialItem[] = [
     id: "hs-writing-ep1-reasons",
     title: "英作文特訓 Ep.1：「理由」をキッチリ書く技術（英検2級リベンジ・例題5問＆指導ガイド）",
     subtitle:
-      "英検2級リベンジ生・高校生向けの個別指導パック。理由を表す3つの道具（because / so / because of・due to・thanks to）、語数カウンターつき例題5問×3段階模範解答、4ステップ声かけガイド、Chapter 1優先順位マップを収録。",
+      "英検2級リベンジ生・高校生向けの個別指導パック。ワンクリックで印刷できるA4演習プリント（解答欄80%・問題文のみ）つき。理由の3つの道具、語数カウンターつき例題5問×3段階模範解答、声かけガイド、Chapter 1優先順位マップを収録。",
     category: "英語・英文法",
     target: "高校生 英語（英検2級・英作文）",
     updatedAt: "2026-12-12",
     href: "/materials/hs-writing-ep1-reasons",
     featured: true,
     featuredLabel: "英作文特訓 Ep.1",
-    tags: ["英作文特訓", "英検2級対策", "理由を述べる", "個別指導ガイド", "例題5問"],
+    tags: ["英作文特訓", "英検2級対策", "理由を述べる", "A4一発印刷", "例題5問"],
   },
   {
     id: "english-vocal-warmup",
