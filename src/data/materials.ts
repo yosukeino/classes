@@ -55,6 +55,32 @@ export const MATERIALS: MaterialItem[] = [
     tags: ["英作文特訓", "英検2級対策", "理由を述べる", "A4一発印刷", "例題5問"],
   },
   {
+    id: "hs-writing-ep2-examples",
+    title: "英作文特訓 Ep.2：「例示」で具体化する技術（For example,＋文 vs such as＋名詞）",
+    subtitle:
+      "英検2級の語数不足・抽象表現を一気に解決する「例示（Sec.09）」個別指導パック。ワンクリックA4演習プリント（解答欄80%・問題文のみ）、For example, と such as / like の品詞整理、例題5問×3段階模範解答、声かけガイドを収録。",
+    category: "英語・英文法",
+    target: "高校生 英語（英検2級・英作文）",
+    updatedAt: "2026-12-12",
+    href: "/materials/hs-writing-ep2-examples",
+    featured: true,
+    featuredLabel: "英作文特訓 Ep.2",
+    tags: ["英作文特訓", "英検2級対策", "例示・具体例", "A4一発印刷", "例題5問"],
+  },
+  {
+    id: "hs-writing-ep3-means-purpose",
+    title: "英作文特訓 Ep.3：「手段・目的」をキッチリ書く技術（by ~ing / if・to不定詞 / so that）",
+    subtitle:
+      "英検2級で減点されやすい「主語一致のワナ」を突破する「手段（Sec.04）・目的（Sec.05）」個別指導パック。ワンクリックA4演習プリント（解答欄80%・問題文のみ）、by ~ing vs if・to不定詞 vs so that S can...、例題5問×3段階模範解答を収録。",
+    category: "英語・英文法",
+    target: "高校生 英語（英検2級・英作文）",
+    updatedAt: "2026-12-12",
+    href: "/materials/hs-writing-ep3-means-purpose",
+    featured: true,
+    featuredLabel: "英作文特訓 Ep.3",
+    tags: ["英作文特訓", "英検2級対策", "手段・目的", "A4一発印刷", "例題5問"],
+  },
+  {
     id: "english-vocal-warmup",
     title: "英語発声＆滑舌トレーニング（Vocal Warm-up）：英語版の「あえいうえおあお」＆「外郎売」",
     subtitle:

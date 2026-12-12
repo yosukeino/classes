@@ -9,6 +9,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { QrShareButton } from "@/components/QrShareButton";
+import { SeriesNavBar } from "@/components/writing-bootcamp/SeriesNavBar";
 import { PrintWorksheetButton } from "./PrintWorksheetButton";
 import { WritingEp1Studio } from "./WritingEp1Studio";
 
@@ -99,6 +100,7 @@ export default function HsWritingEp1ReasonsPage() {
         </section>
       </div>
 
+      <SeriesNavBar activeId="ep1" />
       <WritingEp1Studio />
     </>
   );
