@@ -42,6 +42,19 @@ export interface UsagePattern {
 
 export const MATERIALS: MaterialItem[] = [
   {
+    id: "j3-prefectural-q2",
+    title: "中3英語 県立入試大問2特訓（空所補充100問・A4一発印刷プリント10回分）",
+    subtitle:
+      "下野模試・県立入試の英語大問2（4択空所補充）を徹底攻略する全100問（文法・語法70問＋文脈語彙30問）。1セット10問＝A4ぴったり1枚でワンクリック印刷でき、解答・和訳・解説PDFおよび20問連続オンライン特訓にも連動しています。",
+    category: "英語・英文法",
+    target: "中学3年生 英語（県立入試対策）",
+    updatedAt: "2026-12-15",
+    href: "/materials/j3-prefectural-q2",
+    featured: true,
+    featuredLabel: "入試対策・A4印刷",
+    tags: ["県立入試大問2", "下野模試対策", "空所補充100問", "A4一発印刷", "PDF資料つき"],
+  },
+  {
     id: "hs-writing-ep1-reasons",
     title: "英作文特訓 Ep.1：「理由」をキッチリ書く技術（英検2級リベンジ・例題5問＆指導ガイド）",
     subtitle:
