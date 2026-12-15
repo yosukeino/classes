@@ -1,0 +1,436 @@
+.page {
+  width: 100%;
+  height: 277mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  page-break-after: always;
+  break-after: page;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  color: #0f172a;
+  background: #ffffff;
+  font-size: 8.8pt;
+  line-height: 1.42;
+}
+
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.pageBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2.2px solid #0f172a;
+  padding-bottom: 4px;
+  margin-bottom: 2px;
+}
+
+.hLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 7.6pt;
+  font-weight: 700;
+  color: #334155;
+}
+
+.badgeDark {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 7.3pt;
+  font-weight: 700;
+}
+
+.badgeTeal {
+  background: #0f766e;
+  color: #ffffff;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 7.3pt;
+  font-weight: 700;
+}
+
+.hTitle {
+  font-size: 13pt;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.hPage {
+  font-size: 9pt;
+  font-weight: 800;
+  color: #0f766e;
+  border: 1.5px solid #0f766e;
+  border-radius: 999px;
+  padding: 1.5px 9px;
+  white-space: nowrap;
+}
+
+.promiseBar {
+  background: #f0fdfa;
+  border: 1.2px solid #5eead4;
+  border-left: 4px solid #0f766e;
+  border-radius: 5px;
+  padding: 5.5px 9px;
+  font-size: 8.3pt;
+  color: #134e4a;
+}
+
+.sec {
+  border: 1.2px solid #cbd5e1;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.secHead {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 4px 9px;
+  font-size: 9pt;
+  font-weight: 800;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.secHeadTeal {
+  background: #0f766e;
+}
+
+.secHeadAmber {
+  background: #b45309;
+}
+
+.secHeadTag {
+  font-size: 7.3pt;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.secBody {
+  padding: 7px 8px;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.flowGrammar {
+  border: 1.3px solid #0f766e;
+  border-radius: 5px;
+  padding: 6px 8px;
+  background: #f0fdfa;
+}
+
+.flowVocab {
+  border: 1.3px solid #d97706;
+  border-radius: 5px;
+  padding: 6px 8px;
+  background: #fffbeb;
+}
+
+.flowTitleGrammar {
+  font-size: 8.6pt;
+  font-weight: 800;
+  color: #0f766e;
+  margin-bottom: 3px;
+}
+
+.flowTitleVocab {
+  font-size: 8.6pt;
+  font-weight: 800;
+  color: #b45309;
+  margin-bottom: 3px;
+}
+
+.en {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 8.8pt;
+  color: #0f172a;
+}
+
+.enBox {
+  display: inline-block;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  padding: 1.5px 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 8.3pt;
+  margin: 2px 0 3px;
+}
+
+.hl {
+  font-weight: 800;
+  color: #0f766e;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hlWarn {
+  font-weight: 800;
+  color: #b91c1c;
+}
+
+.hlAmber {
+  font-weight: 800;
+  color: #b45309;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.2pt;
+}
+
+.table th,
+.table td {
+  border: 0.8px solid #cbd5e1;
+  padding: 5px 6.5px;
+  vertical-align: top;
+  text-align: left;
+}
+
+.table th {
+  background: #f1f5f9;
+  font-weight: 800;
+  color: #1e293b;
+  font-size: 7.8pt;
+}
+
+.swNum {
+  display: inline-block;
+  background: #0f766e;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 7.3pt;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-bottom: 2px;
+}
+
+.qref {
+  font-size: 7pt;
+  color: #64748b;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.formulaBox {
+  border: 1.2px solid #0f766e;
+  border-radius: 5px;
+  padding: 6px 8px;
+  background: #f0fdfa;
+}
+
+.formulaLabel {
+  font-size: 7.5pt;
+  font-weight: 800;
+  color: #0f766e;
+  margin-bottom: 2px;
+}
+
+.formulaMain {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 9.1pt;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 3px;
+}
+
+.trapBox {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 3.5px solid #dc2626;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 8pt;
+  color: #7f1d1d;
+  line-height: 1.45;
+}
+
+.miniCard {
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 6px 8px;
+  background: #f8fafc;
+}
+
+.miniCardTitle {
+  font-size: 8.4pt;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 3px;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 2px;
+}
+
+.irregBar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.irregChip {
+  border: 0.9px solid #cbd5e1;
+  border-radius: 4px;
+  background: #ffffff;
+  padding: 3px 5px;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 7.8pt;
+}
+
+.quizBox {
+  border: 1.2px solid #0f172a;
+  border-radius: 6px;
+  background: #f8fafc;
+  padding: 6.5px 9px;
+}
+
+.quizHead {
+  font-size: 8.4pt;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 3px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.quizItem {
+  font-size: 8.1pt;
+  margin-bottom: 2.5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quizAns {
+  font-size: 7.3pt;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.idiomGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5.5px 8px;
+}
+
+.idiomItem {
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 5.5px 8px;
+  background: #f8fafc;
+}
+
+.idiomEn {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 9pt;
+  color: #0f766e;
+}
+
+.idiomJa {
+  font-size: 7.8pt;
+  color: #334155;
+  margin-top: 1px;
+}
+
+.vocabGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  align-items: start;
+}
+
+.vocabTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.vocabTable th,
+.vocabTable td {
+  border: 0.8px solid #cbd5e1;
+  padding: 3px 5px;
+  font-size: 7.7pt;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.vocabTable th {
+  background: #f1f5f9;
+  font-weight: 800;
+}
+
+.vocabEn {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.stepsBar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.stepCard {
+  border: 1.2px solid #0f766e;
+  border-radius: 5px;
+  padding: 5.5px 7.5px;
+  background: #f0fdfa;
+  font-size: 7.7pt;
+  line-height: 1.35;
+}
+
+.stepCard strong {
+  display: block;
+  color: #0f766e;
+  font-size: 8.1pt;
+  margin-bottom: 1.5px;
+}
+
+.compactList {
+  padding-left: 14px;
+  margin: 2px 0;
+}
+
+.compactList li {
+  margin-bottom: 2.5px;
+}
+
+.footer {
+  margin-top: 4px;
+  padding-top: 3px;
+  border-top: 0.8px solid #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.2pt;
+  color: #64748b;
+}

@@ -4,6 +4,61 @@
   gap: 24px;
 }
 
+.summaryBanner {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%);
+  border: 2px solid #0f766e;
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.1);
+}
+
+.summaryBannerTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.summaryBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.summaryMini {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #134e4a;
+}
+
+.summaryMini strong {
+  display: block;
+  color: #0f766e;
+  font-size: 0.83rem;
+  margin-bottom: 2px;
+}
+
 .actionStrip {
   background: #ffffff;
   border: 1.5px solid var(--border);

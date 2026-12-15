@@ -27,19 +27,27 @@ export default function J3PrefecturalQ2Page() {
             <strong>文法・語法70問＋文脈語彙30問</strong>を10問×10回に整理し、各回をワンクリックでA4・1枚に印刷できます。
           </p>
           <div className="hero-meta">
-            <span className="hero-chip">全100問（10問×10回）</span>
-            <span className="hero-chip">1セット＝A4ジャスト1枚</span>
+            <span className="hero-chip">攻略チートシート（A4×4枚）</span>
+            <span className="hero-chip">全100問（10問×10回・各A4 1枚）</span>
             <span className="hero-chip">文法・語法7割＋文脈語彙3割</span>
             <span className="hero-chip">解答・和訳・解説PDFつき</span>
           </div>
           <div className="hero-actions">
             <a
-              href="/pdfs/j3-prefectural-q2/all_sets.pdf"
+              href="/pdfs/j3-prefectural-q2/summary_guide.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-white"
             >
-              <FileDown size={16} /> 全10回まとめPDFを開く
+              <FileDown size={16} /> 攻略まとめPDF（A4×4枚）
+            </a>
+            <a
+              href="/pdfs/j3-prefectural-q2/all_sets.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost"
+            >
+              <FileDown size={16} /> 問題まとめPDF（10回分）
             </a>
             <a
               href="/pdfs/j3-prefectural-q2/answers.pdf"

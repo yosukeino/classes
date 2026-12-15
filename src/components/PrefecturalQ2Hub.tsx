@@ -10,6 +10,7 @@ import {
   FileDown,
   Flame,
   Printer,
+  Sparkles,
 } from "lucide-react";
 import {
   KANA_LABELS,
@@ -17,9 +18,11 @@ import {
   PREFECTURAL_Q2_SETS,
   type PrefecturalQ2Question,
 } from "@/data/j3PrefecturalQ2";
+import { SummaryGuidePrintPages } from "./SummaryGuidePrint";
 import styles from "./PrefecturalQ2Hub.module.css";
 
 type PrintTarget =
+  | { mode: "summary-guide" }
   | { mode: "set"; setNo: number }
   | { mode: "answer"; setNo: number }
   | { mode: "all-sets" }
@@ -199,6 +202,62 @@ export function PrefecturalQ2Hub() {
   return (
     <>
       <div className={`${styles.hub} print-hide`}>
+        {/* STEP 0: 攻略まとめチートシート（A4×4枚・完成版） */}
+        <section className={styles.summaryBanner}>
+          <div className={styles.summaryBannerTop}>
+            <div className={styles.actionLead}>
+              <div>
+                <span className={styles.summaryBadge}>
+                  <Sparkles size={13} /> まずはこれ！導入講義・カンペ演習用
+                </span>
+              </div>
+              <h2 className={styles.actionTitle} style={{ fontSize: "1.12rem" }}>
+                攻略まとめプリント（完成版チートシート・A4×4枚）
+              </h2>
+              <p className={styles.actionSub}>
+                中学3年分を単元順ではなく「選択肢の見分け方」で4枚に凝縮。第1〜3回はこの4枚を見ながら解き、第4回から見ずに実戦演習する最速ルート用です。
+              </p>
+            </div>
+            <div className={styles.actionButtons}>
+              <button
+                type="button"
+                className="btn btn-teal"
+                onClick={() => triggerPrint({ mode: "summary-guide" })}
+              >
+                <Printer size={16} /> まとめ4枚をワンクリック印刷
+              </button>
+              <a
+                href="/pdfs/j3-prefectural-q2/summary_guide.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+                style={{ background: "#ffffff" }}
+              >
+                <FileDown size={16} /> まとめPDFを開く（A4×4枚）
+              </a>
+            </div>
+          </div>
+
+          <div className={styles.summaryGrid}>
+            <div className={styles.summaryMini}>
+              <strong>1枚目：作戦マップ＆動詞の形5大スイッチ</strong>
+              分詞後置修飾・現在完了・受動態・to不定詞・動名詞（約35問対応）
+            </div>
+            <div className={styles.summaryMini}>
+              <strong>2枚目：中3入試の3大文構造</strong>
+              関係代名詞・仮定法過去・間接疑問文＆条件のif（ミニ確認3問つき）
+            </div>
+            <div className={styles.summaryMini}>
+              <strong>3枚目：比較・疑問詞＋to・SVOC・熟語8選</strong>
+              one of the 最上級＋複数形・make O C・look forward to -ing 等
+            </div>
+            <div className={styles.summaryMini}>
+              <strong>4枚目：文脈語彙の解き方＆必須30語表</strong>
+              2文セットの4大ヒント構造＋100問に出る必須語彙・連語30選
+            </div>
+          </div>
+        </section>
+
         {/* 一括アクションバー */}
         <section className={styles.actionStrip}>
           <div className={styles.actionLead}>
@@ -434,6 +493,7 @@ export function PrefecturalQ2Hub() {
 
       {/* 印刷専用A4シート（画面非表示、window.print()時のみA4ジャストで出力） */}
       <div className="print-sheet-only">
+        {printTarget.mode === "summary-guide" && <SummaryGuidePrintPages />}
         {printTarget.mode === "set" && (
           <StudentPrintPage
             setNo={printTarget.setNo}
