@@ -212,10 +212,10 @@ export function PrefecturalQ2Hub() {
                 </span>
               </div>
               <h2 className={styles.actionTitle} style={{ fontSize: "1.12rem" }}>
-                攻略まとめプリント（完成版チートシート・A4×4枚）
+                文法分野別まとめシート（完成版チートシート・A4×4枚）
               </h2>
               <p className={styles.actionSub}>
-                中学3年分を単元順ではなく「選択肢の見分け方」で4枚に凝縮。第1〜3回はこの4枚を見ながら解き、第4回から見ずに実戦演習する最速ルート用です。
+                大問2に出る文法を分野別13ブロックでシンプルに整理。第1〜3回はこの4枚を見ながら解き、第4回から見ずに実戦演習する最速ルート用です。
               </p>
             </div>
             <div className={styles.actionButtons}>
@@ -240,20 +240,20 @@ export function PrefecturalQ2Hub() {
 
           <div className={styles.summaryGrid}>
             <div className={styles.summaryMini}>
-              <strong>1枚目：作戦マップ＆動詞の形5大スイッチ</strong>
-              分詞後置修飾・現在完了・受動態・to不定詞・動名詞（約35問対応）
+              <strong>1枚目：分詞・現在完了・受動態</strong>
+              ①分詞の後置修飾 ②現在完了・進行形 ③受動態 ＋ 必須不規則動詞8語
             </div>
             <div className={styles.summaryMini}>
-              <strong>2枚目：中3入試の3大文構造</strong>
-              関係代名詞・仮定法過去・間接疑問文＆条件のif（ミニ確認3問つき）
+              <strong>2枚目：不定詞・動名詞・疑問詞＋to</strong>
+              ④不定詞（最重要4パターン） ⑤動名詞 ⑥疑問詞＋to不定詞
             </div>
             <div className={styles.summaryMini}>
-              <strong>3枚目：比較・疑問詞＋to・SVOC・熟語8選</strong>
-              one of the 最上級＋複数形・make O C・look forward to -ing 等
+              <strong>3枚目：関係代名詞・仮定法・間接疑問文</strong>
+              ⑦関係代名詞 ⑧仮定法過去 ⑨間接疑問文 ＆ 条件のif
             </div>
             <div className={styles.summaryMini}>
-              <strong>4枚目：文脈語彙の解き方＆必須30語表</strong>
-              2文セットの4大ヒント構造＋100問に出る必須語彙・連語30選
+              <strong>4枚目：比較・SVOC・重要熟語・文脈語彙</strong>
+              ⑩比較 ⑪SVOC・How ⑫重要熟語6選 ⑬文脈語彙の鉄則＆表現10選
             </div>
           </div>
         </section>
