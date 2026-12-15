@@ -42,7 +42,7 @@ function StudentPrintPage({
           <div>
             <div className={styles.pEyebrow}>
               <span className={styles.pPill}>中3英語</span>
-              <span>県立入試・下野模試 大問2対策（全10回・100問）</span>
+              <span>県立高校入試 大問2対策（全10回・100問）</span>
             </div>
             <div className={styles.pTitle}>
               県立入試 大問2特訓　第{setNo}回（Q{qStart}〜Q{qEnd}）

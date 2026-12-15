@@ -6,7 +6,7 @@ import { PrefecturalQ2Hub } from "@/components/PrefecturalQ2Hub";
 export const metadata: Metadata = {
   title: "中3英語 県立入試大問2特訓（空所補充100問・A4一発印刷） | 教材ライブラリ",
   description:
-    "下野模試・県立高校入試の英語大問2（4択空所補充）を徹底攻略する全100問プリント集。1セット10問がA4用紙1枚にすっきり収まり、ワンクリックでそのまま印刷できます。",
+    "県立高校入試の英語大問2（4択空所補充）を徹底攻略する全100問プリント集。1セット10問がA4用紙1枚にすっきり収まり、ワンクリックでそのまま印刷できます。",
 };
 
 export default function J3PrefecturalQ2Page() {
@@ -19,11 +19,11 @@ export default function J3PrefecturalQ2Page() {
 
         <section className="hero">
           <div className="hero-eyebrow">
-            <BookOpen size={14} /> 中学3年生 英語｜県立入試・下野模試 大問2対策
+            <BookOpen size={14} /> 中学3年生 英語｜県立入試 大問2対策
           </div>
           <h1>県立入試 大問2特訓（空所補充100問・A4一発印刷）</h1>
           <p className="hero-lead">
-            下野模試・県立入試の大問2で出題される「2文前後のコンパクトな文脈×4択空所補充」を全100問収録。
+            県立入試の大問2で出題される「2文前後のコンパクトな文脈×4択空所補充」を全100問収録。
             <strong>文法・語法70問＋文脈語彙30問</strong>を10問×10回に整理し、各回をワンクリックでA4・1枚に印刷できます。
           </p>
           <div className="hero-meta">
