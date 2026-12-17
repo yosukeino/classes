@@ -42,6 +42,19 @@ export interface UsagePattern {
 
 export const MATERIALS: MaterialItem[] = [
   {
+    id: "r5-kyotsu-sai-reading-first-half",
+    title: "R5 共通テスト追試 英語リーディング 前半（第1〜3問）授業ガイド（50分・板書案・全23問解説つき）",
+    subtitle:
+      "令和5年度 共通テスト追・再試験の前半（第1〜3問・45点・解答番号1〜23）を50分1コマで解説する指導案。全23問の問いかけ台本・本文根拠・ひっかけ消去、3分割黒板レイアウト、頻出パラフレーズTOP10を収録。",
+    category: "共通テスト対策",
+    target: "高校3年・共通テスト対策",
+    updatedAt: "2026-12-17",
+    href: "/materials/r5-kyotsu-sai-reading-first-half",
+    featured: true,
+    featuredLabel: "指導ガイド・板書案",
+    tags: ["共通テスト追試", "R5英語リーディング", "第1〜3問", "板書ガイド", "50分指導案"],
+  },
+  {
     id: "j3-prefectural-q2",
     title: "中3英語 県立入試大問2特訓（攻略まとめ4枚＋空所補充100問・A4一発印刷）",
     subtitle:
