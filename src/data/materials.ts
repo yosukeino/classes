@@ -55,6 +55,19 @@ export const MATERIALS: MaterialItem[] = [
     tags: ["共通テスト追試", "R5英語リーディング", "第1〜3問", "板書ガイド", "50分指導案"],
   },
   {
+    id: "r5-kyotsu-sai-reading-second-half",
+    title: "R5 共通テスト追試 英語リーディング 後半（第4〜6問）授業ガイド（50分・板書案・全26マーク解説つき）",
+    subtitle:
+      "令和5年度 共通テスト追・再試験の後半（第4〜6問・55点・解答番号24〜49）を徹底解説する指導案。第4問6区画比較図、全26マークの問いかけ台本・本文根拠・ひっかけ消去、3分割黒板レイアウト、頻出パラフレーズTOP10を収録。",
+    category: "共通テスト対策",
+    target: "高校3年・共通テスト対策",
+    updatedAt: "2026-12-17",
+    href: "/materials/r5-kyotsu-sai-reading-second-half",
+    featured: true,
+    featuredLabel: "指導ガイド・板書案",
+    tags: ["共通テスト追試", "R5英語リーディング", "第4〜6問", "6区画図解", "板書ガイド"],
+  },
+  {
     id: "j3-prefectural-q2",
     title: "中3英語 県立入試大問2特訓（攻略まとめ4枚＋空所補充100問・A4一発印刷）",
     subtitle:

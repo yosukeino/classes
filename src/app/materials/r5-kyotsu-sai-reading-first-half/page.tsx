@@ -7,6 +7,7 @@ import {
   Clock,
   ExternalLink,
   FileText,
+  Layers,
   Presentation,
   Target,
 } from "lucide-react";
@@ -110,7 +111,7 @@ export default function R5KyotsuSaiReadingFirstHalfPage() {
 
       <section
         className="hero"
-        style={{ padding: "30px 30px", marginBottom: "24px" }}
+        style={{ padding: "30px 30px", marginBottom: "18px" }}
       >
         <div className="hero-kicker">
           <BookOpen size={14} /> 高校3年・共通テスト対策｜R5追・再試験 英語リーディング（前半）指導ガイド
@@ -170,6 +171,29 @@ export default function R5KyotsuSaiReadingFirstHalfPage() {
           />
         </div>
       </section>
+
+      {/* First Half / Second Half Switcher */}
+      <nav className={styles.seriesNav} aria-label="R5共通テスト追試 前半・後半切替">
+        <span className={styles.seriesNavLabel}>
+          <Layers size={14} />
+          R5 共通テスト追試 英語リーディング
+        </span>
+        <div className={styles.seriesNavLinks}>
+          <Link
+            href="/materials/r5-kyotsu-sai-reading-first-half"
+            className={`${styles.seriesLink} ${styles.seriesLinkActive}`}
+            aria-current="page"
+          >
+            前半：第1〜3問（45点｜問1〜23）
+          </Link>
+          <Link
+            href="/materials/r5-kyotsu-sai-reading-second-half"
+            className={styles.seriesLink}
+          >
+            後半：第4〜6問（55点｜問24〜49）
+          </Link>
+        </div>
+      </nav>
 
       <div className={styles.scopeCallout}>
         <strong>この授業の狙い（全訳しない解説授業）：</strong>
