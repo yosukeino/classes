@@ -115,6 +115,9 @@ export default function J3CampReadingPage() {
           >
             ② 長文読解特訓パック（全18本・A4印刷）
           </Link>
+          <Link href="/materials/j3-camp-vocab" className={styles.seriesLink}>
+            ③ 長文連動 単語テスト（4セット80問）
+          </Link>
         </div>
       </nav>
 

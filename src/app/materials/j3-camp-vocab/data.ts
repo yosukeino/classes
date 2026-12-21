@@ -1,0 +1,488 @@
+export interface EnToJaItem {
+  num: number;
+  word: string;
+  pos: string;
+  answer: string;
+  source: string;
+}
+
+export interface JaToEnItem {
+  num: number;
+  ja: string;
+  hint?: string;
+  answer: string;
+  source: string;
+}
+
+export interface FillChoiceItem {
+  num: number;
+  before: string;
+  after: string;
+  ja: string;
+  choices: [string, string, string, string];
+  answerIndex: 0 | 1 | 2 | 3;
+  source: string;
+}
+
+export interface VocabTestSet {
+  setNo: number;
+  title: string;
+  subtitle: string;
+  targetTiming: string;
+  enToJa: EnToJaItem[];
+  jaToEn: JaToEnItem[];
+  fillChoices: FillChoiceItem[];
+}
+
+export const KANA = ["ア", "イ", "ウ", "エ"] as const;
+
+export const J3_CAMP_VOCAB_SETS: VocabTestSet[] = [
+  {
+    setNo: 1,
+    title: "Set 1｜コア基礎・長文必須ワード",
+    subtitle: "説明文・物語・対話のすべてに頻出する最優先20語",
+    targetTiming: "1日目 導入・朝テスト向け",
+    enToJa: [
+      { num: 1, word: "ability", pos: "名", answer: "能力", source: "2025記述3 イルカ" },
+      { num: 2, word: "environment", pos: "名", answer: "環境", source: "2025記述3 イルカ" },
+      { num: 3, word: "culture", pos: "名", answer: "文化", source: "2025記述4 / 2024記述3" },
+      { num: 4, word: "custom", pos: "名", answer: "慣習、習慣", source: "2025記述5 / 2024記述3" },
+      { num: 5, word: "foreign", pos: "形", answer: "外国の", source: "2025記述5 / 2023記述3" },
+    ],
+    jaToEn: [
+      { num: 6, ja: "〜を守る、保護する", answer: "protect", source: "2025記述3・5 / 2024記述5" },
+      { num: 7, ja: "〜を尊敬する", answer: "respect", source: "2025記述4 ジョセフ" },
+      { num: 8, ja: "〜を向上させる、改善する", answer: "improve", source: "2025記述5 / 2024記述4" },
+      { num: 9, ja: "経験（〜を経験する）", answer: "experience", source: "2025記述5 / 2023記述3" },
+      { num: 10, ja: "〜を紹介する", answer: "introduce", source: "2024記述3・4 / 2023記述5" },
+    ],
+    fillChoices: [
+      {
+        num: 11,
+        before: "Dolphins usually ",
+        after: " fresh air twice a minute.",
+        ja: "イルカは通常1分に2回、新鮮な空気を呼吸する。",
+        choices: ["celebrate", "breathe", "depend", "memorize"],
+        answerIndex: 1,
+        source: "2025記述3 イルカ",
+      },
+      {
+        num: 12,
+        before: "Sea animals must be half awake to ",
+        after: " in the ocean.",
+        ja: "海の動物は海で生き残るために半分起きていなければならない。",
+        choices: ["choose", "order", "survive", "invite"],
+        answerIndex: 2,
+        source: "2025記述3 イルカ",
+      },
+      {
+        num: 13,
+        before: "Dolphins may drown if they sleep ",
+        after: " in the water.",
+        ja: "もし水中で完全に眠ったら、イルカは溺れてしまうかもしれない。",
+        choices: ["completely", "quietly", "recently", "finally"],
+        answerIndex: 0,
+        source: "2025記述3 イルカ",
+      },
+      {
+        num: 14,
+        before: "I always get ",
+        after: " when I speak English in front of many people.",
+        ja: "たくさんの人の前で英語を話すときはいつも緊張する。",
+        choices: ["delicious", "famous", "common", "nervous"],
+        answerIndex: 3,
+        source: "2025記述4 ジョセフ",
+      },
+      {
+        num: 15,
+        before: "An ",
+        after: " student from the Philippines came to our school.",
+        ja: "フィリピンからの交換留学生が私たちの学校に来た。",
+        choices: ["ancient", "exchange", "ordinary", "outdoor"],
+        answerIndex: 1,
+        source: "2025記述4 / 2024記述4",
+      },
+      {
+        num: 16,
+        before: "Students saw the buildings and clothes of ",
+        after: " Asian countries.",
+        ja: "生徒たちはさまざまなアジアの国々の建物や衣服を見た。",
+        choices: ["similar", "cheap", "various", "empty"],
+        answerIndex: 2,
+        source: "2025記述5 将棋AI・VR",
+      },
+      {
+        num: 17,
+        before: "By using AI and VR, we can study ",
+        after: " traveling abroad.",
+        ja: "AIやVRを使うことで、海外へ行かずに学ぶことができる。",
+        choices: ["until", "during", "between", "without"],
+        answerIndex: 3,
+        source: "2025記述5 / 2024マーク5",
+      },
+      {
+        num: 18,
+        before: "Curry and rice has been very ",
+        after: " with most Japanese people.",
+        ja: "カレーライスは多くの日本人にとても人気がある。",
+        choices: ["popular", "careful", "sour", "awful"],
+        answerIndex: 0,
+        source: "2024記述4 / 2024マーク4",
+      },
+      {
+        num: 19,
+        before: "People from ",
+        after: " countries have different ideas about colors.",
+        ja: "異なる国々から来た人々は色について異なる考えを持っている。",
+        choices: ["same", "free", "different", "bright"],
+        answerIndex: 2,
+        source: "2024マーク2 太陽の色",
+      },
+      {
+        num: 20,
+        before: "On the third day, Ayano danced without any ",
+        after: ".",
+        ja: "3日目、彩乃は1つも間違いをせずに踊った。",
+        choices: ["menus", "mistakes", "rules", "dishes"],
+        answerIndex: 1,
+        source: "2024マーク5 ダンス合宿",
+      },
+    ],
+  },
+  {
+    setNo: 2,
+    title: "Set 2｜異文化・食・生活テーマ",
+    subtitle: "洗濯・カレー・おにぎり・緑茶・チャイなど文化比較長文の鍵20語",
+    targetTiming: "1日目 夜〜2日目 朝向け",
+    enToJa: [
+      { num: 1, word: "influence", pos: "名", answer: "影響", source: "2025記述4 フィリピン" },
+      { num: 2, word: "valuable", pos: "形", answer: "価値のある、貴重な", source: "2024記述3 洗濯物" },
+      { num: 3, word: "traditional", pos: "形", answer: "伝統的な", source: "2024記述4 カレー" },
+      { num: 4, word: "local", pos: "形", answer: "地元の、地域の", source: "2024記述3・4 / 2025記述5" },
+      { num: 5, word: "recipe", pos: "名", answer: "レシピ、調理法", source: "2024記述4 カレー" },
+    ],
+    jaToEn: [
+      { num: 6, ja: "〜を続ける", answer: "continue", source: "2025マーク2 ホタル" },
+      { num: 7, ja: "〜を信じる", answer: "believe", source: "2024記述3 洗濯物" },
+      { num: 8, ja: "〜を選ぶ", answer: "choose", source: "2024マーク4 / 2025マーク4" },
+      { num: 9, ja: "〜を招待する", answer: "invite", source: "2024マーク4 / 2025マーク4" },
+      { num: 10, ja: "〜を準備する", answer: "prepare", source: "2025記述5 / 2025マーク5" },
+    ],
+    fillChoices: [
+      {
+        num: 11,
+        before: "In some Western countries, local people ",
+        after: " dry their laundry outside.",
+        ja: "欧米の一部の国々では、地元の人々はめったに外に洗濯物を干さない。",
+        choices: ["always", "soon", "rarely", "well"],
+        answerIndex: 2,
+        source: "2024記述3 洗濯物",
+      },
+      {
+        num: 12,
+        before: "In some countries, if clothes are hung outside, they may be ",
+        after: ".",
+        ja: "外に服を干すと盗まれてしまうかもしれない国もある。",
+        choices: ["spoken", "stolen", "drawn", "known"],
+        answerIndex: 1,
+        source: "2024記述3 洗濯物",
+      },
+      {
+        num: 13,
+        before: "Paulo was so ",
+        after: " because he had never been to a Japanese restaurant.",
+        ja: "パウロは日本食レストランに行ったことがなかったのでとてもわくわくした。",
+        choices: ["bored", "tired", "sad", "excited"],
+        answerIndex: 3,
+        source: "2024記述4 / 2023記述4",
+      },
+      {
+        num: 14,
+        before: "Ramen noodles are ",
+        after: " from China.",
+        ja: "ラーメンはもともと中国から来たものだ。",
+        choices: ["originally", "healthily", "carefully", "easily"],
+        answerIndex: 0,
+        source: "2024記述4 ラーメン",
+      },
+      {
+        num: 15,
+        before: "In the Meiji era, British people ",
+        after: " curry powder all over the world.",
+        ja: "明治時代、イギリス人が世界中にカレー粉を輸出した。",
+        choices: ["celebrated", "remembered", "exported", "apologized"],
+        answerIndex: 2,
+        source: "2024記述4 カレー",
+      },
+      {
+        num: 16,
+        before: "Each guest brings a dish to ",
+        after: " with other guests at a potluck party.",
+        ja: "ポットラックパーティーでは各客が他の客と分け合う料理を持ち寄る。",
+        choices: ["run", "share", "nod", "hang"],
+        answerIndex: 1,
+        source: "2024マーク4 / 2023マーク4",
+      },
+      {
+        num: 17,
+        before: "When we ordered dessert, a staff member ",
+        after: " us green tea with it.",
+        ja: "デザートを注文したとき、店員がそれと一緒に緑茶を出してくれた。",
+        choices: ["cried", "swam", "slept", "served"],
+        answerIndex: 3,
+        source: "2025マーク4 緑茶",
+      },
+      {
+        num: 18,
+        before: "What is the most ",
+        after: " Japanese food for you?",
+        ja: "あなたにとって最も印象深い日本食は何ですか。",
+        choices: ["impressive", "changeable", "public", "ordinary"],
+        answerIndex: 0,
+        source: "2025マーク4 緑茶",
+      },
+      {
+        num: 19,
+        before: "Many people here don't like umeboshi because it is too ",
+        after: " for them.",
+        ja: "ここの多くの人は梅干しがすっぱすぎるので好きではない。",
+        choices: ["wide", "quiet", "sour", "thick"],
+        answerIndex: 2,
+        source: "2024マーク4 おにぎり",
+      },
+      {
+        num: 20,
+        before: "Chai is ",
+        after: " to British milk tea, but it is made with spices.",
+        ja: "チャイはイギリスのミルクティーに似ているが、スパイスが入っている。",
+        choices: ["ready", "similar", "afraid", "full"],
+        answerIndex: 1,
+        source: "2023記述5 チャイ",
+      },
+    ],
+  },
+  {
+    setNo: 3,
+    title: "Set 3｜自然・科学・IT・社会テーマ",
+    subtitle: "将棋AI・ハナバチ自販機・日本の温泉など資料付き長文の鍵20語",
+    targetTiming: "2日目 午後〜3日目 朝向け",
+    enToJa: [
+      { num: 1, word: "strategy", pos: "名", answer: "戦略", source: "2025記述5 将棋AI" },
+      { num: 2, word: "decrease", pos: "動", answer: "減少する、減る", source: "2024記述5 ハナバチ" },
+      { num: 3, word: "recycle", pos: "動", answer: "〜を再利用する、リサイクルする", source: "2024記述5 自販機" },
+      { num: 4, word: "survey", pos: "名", answer: "調査", source: "2023記述3 温泉調査" },
+      { num: 5, word: "reduce", pos: "動", answer: "〜を減らす", source: "2023記述3 温泉" },
+    ],
+    jaToEn: [
+      { num: 6, ja: "理由", answer: "reason", source: "2025記述3 / 2024記述3" },
+      { num: 7, ja: "状況、事態", answer: "situation", source: "2025記述5 / 2024記述5" },
+      { num: 8, ja: "規則、ルール", answer: "rule", source: "2025記述5 / 2023記述3" },
+      { num: 9, ja: "未来、将来", answer: "future", source: "2023記述4 / 2023マーク5" },
+      { num: 10, ja: "〜を決める、決心する", answer: "decide", source: "2024記述4 / 2023記述4" },
+    ],
+    fillChoices: [
+      {
+        num: 11,
+        before: "Tomoya uses AI to ",
+        after: " his shogi matches and improve his skills.",
+        ja: "智也はスキル向上のため将棋の対局を分析するのにAIを使っている。",
+        choices: ["drown", "scold", "pour", "analyze"],
+        answerIndex: 3,
+        source: "2025記述5 将棋AI",
+      },
+      {
+        num: 12,
+        before: "AI and VR are ",
+        after: " to create virtual environments for students.",
+        ja: "生徒のために仮想環境を作るべくAIとVRが組み合わされている。",
+        choices: ["combined", "colonized", "relaxed", "invited"],
+        answerIndex: 0,
+        source: "2025記述5 VR授業",
+      },
+      {
+        num: 13,
+        before: "You can get a wide ",
+        after: " of toys from capsule toy machines.",
+        ja: "カプセルトイの機械からは多種多様なおもちゃが手に入る。",
+        choices: ["ground", "variety", "shelf", "sky"],
+        answerIndex: 1,
+        source: "2024記述5 ハナバチ",
+      },
+      {
+        num: 14,
+        before: "Using old machines to sell bee food is a very ",
+        after: " idea.",
+        ja: "古い機械を使ってハチの餌を売るのはとてもユニークなアイデアだ。",
+        choices: ["expensive", "dark", "unique", "wrong"],
+        answerIndex: 2,
+        source: "2024記述3・4・5",
+      },
+      {
+        num: 15,
+        before: "This capsule toy machine is ",
+        after: "! The toys may be sold out.",
+        ja: "このカプセルトイの機械は空だよ！おもちゃは売り切れかもしれない。",
+        choices: ["empty", "strong", "soft", "deep"],
+        answerIndex: 0,
+        source: "2024記述5 ハナバチ",
+      },
+      {
+        num: 16,
+        before: "People set up wooden boxes to save bees, not to ",
+        after: " honey.",
+        ja: "人々ははちみつを集めるためではなくハチを救うために木箱を設置する。",
+        choices: ["forget", "worry", "spread", "gather"],
+        answerIndex: 3,
+        source: "2024記述5 ハナバチ",
+      },
+      {
+        num: 17,
+        before: "Onsen is a ",
+        after: " place, so we have to follow many rules.",
+        ja: "温泉は公共の場所なので、たくさんのルールを守らなければならない。",
+        choices: ["sweet", "public", "lucky", "angry"],
+        answerIndex: 1,
+        source: "2023記述3 温泉",
+      },
+      {
+        num: 18,
+        before: "Before getting into a bathtub, you must ",
+        after: " hot water on your body.",
+        ja: "浴槽に入る前、体にかけ湯（お湯を注ぐこと）をしなければならない。",
+        choices: ["win", "ask", "pour", "smile"],
+        answerIndex: 2,
+        source: "2023記述3 温泉",
+      },
+      {
+        num: 19,
+        before: "Wearing a swimsuit in a hot spring will reduce the ",
+        after: " of minerals.",
+        ja: "温泉で水着を着るとミネラルの効果を減らしてしまう。",
+        choices: ["effect", "script", "proverb", "exhibition"],
+        answerIndex: 0,
+        source: "2023記述3 温泉",
+      },
+      {
+        num: 20,
+        before: "When you take an outdoor bath, you are in ",
+        after: " with nature.",
+        ja: "露天風呂に入ると、自然と調和していると感じる。",
+        choices: ["danger", "harmony", "trouble", "front"],
+        answerIndex: 1,
+        source: "2023記述3 温泉",
+      },
+    ],
+  },
+  {
+    setNo: 4,
+    title: "Set 4｜物語・歴史・表現力 総仕上げ",
+    subtitle: "書道部・茶の歴史・イギリスの天気・スピーチなど仕上げの20語",
+    targetTiming: "3日目 総仕上げテスト向け",
+    enToJa: [
+      { num: 1, word: "behavior", pos: "名", answer: "振る舞い、行動", source: "2023記述4 書道部" },
+      { num: 2, word: "effort", pos: "名", answer: "努力", source: "2023記述4 書道部" },
+      { num: 3, word: "common", pos: "形", answer: "一般的な、普通の", source: "2023記述5 / 2023マーク2" },
+      { num: 4, word: "eventually", pos: "副", answer: "ついに、やがて", source: "2023記述5 茶の歴史" },
+      { num: 5, word: "express", pos: "動", answer: "〜を表現する", source: "2023マーク5 スピーチ" },
+    ],
+    jaToEn: [
+      { num: 6, ja: "〜を暗記する、記憶する", answer: "memorize", source: "2025記述4 / 2023マーク5" },
+      { num: 7, ja: "〜を祝う", answer: "celebrate", source: "2023マーク2 誕生日" },
+      { num: 8, ja: "〜を広める、広がる", answer: "spread", source: "2023記述5 茶の歴史" },
+      { num: 9, ja: "〜を生産する", answer: "produce", source: "2023記述5 インドの茶" },
+      { num: 10, ja: "〜を解決する、解く", answer: "solve", source: "2023記述4 書道部" },
+    ],
+    fillChoices: [
+      {
+        num: 11,
+        before: "Hayato is an ",
+        after: " student in class, but he does what he has to do by himself.",
+        ja: "ハヤトはクラスでは普通の生徒だが、やるべきことを自分でこなす。",
+        choices: ["empty", "ordinary", "outdoor", "wooden"],
+        answerIndex: 1,
+        source: "2023記述4 書道部",
+      },
+      {
+        num: 12,
+        before: "He quietly ",
+        after: " on his works in his club activities.",
+        ja: "彼は部活動で静かに自分の作品に集中する。",
+        choices: ["celebrates", "colonizes", "concentrates", "combines"],
+        answerIndex: 2,
+        source: "2023記述4 書道部",
+      },
+      {
+        num: 13,
+        before: "Rei felt ashamed that she always ",
+        after: " on Shino for help.",
+        ja: "レイはいつもシノに頼っていたことを申し訳なく思った。",
+        choices: ["depended", "nodded", "smiled", "walked"],
+        answerIndex: 0,
+        source: "2023記述4 書道部",
+      },
+      {
+        num: 14,
+        before: "Shino often receives ",
+        after: " at art exhibitions.",
+        ja: "シノはよく美術展で賞をもらっている。",
+        choices: ["seeds", "wounds", "coins", "awards"],
+        answerIndex: 3,
+        source: "2023記述4 書道部",
+      },
+      {
+        num: 15,
+        before: "The tea was still ",
+        after: ", so only a few rich people could drink it.",
+        ja: "お茶はまだ高価だったので、少数の裕福な人々しか飲めなかった。",
+        choices: ["relaxed", "expensive", "grateful", "proud"],
+        answerIndex: 1,
+        source: "2023記述5 茶の歴史",
+      },
+      {
+        num: 16,
+        before: "",
+        after: " their looks and tastes are different, chai and cha are from the same tree.",
+        ja: "見た目や味は違うけれども、チャイと茶は同じ木から作られている。",
+        choices: ["Because", "Before", "Although", "Until"],
+        answerIndex: 2,
+        source: "2023記述5 チャイ",
+      },
+      {
+        num: 17,
+        before: "The weather in the U.K. is very ",
+        after: ", so rain stops quickly.",
+        ja: "イギリスの天気はとても変わりやすいので、雨はすぐ止む。",
+        choices: ["changeable", "terrible", "careful", "peaceful"],
+        answerIndex: 0,
+        source: "2023マーク4 傘と天気",
+      },
+      {
+        num: 18,
+        before: "We use this proverb to say that bad things don't ",
+        after: " for a long time.",
+        ja: "私たちは悪いことは長く続かないと言うためにこのことわざを使う。",
+        choices: ["hang", "dry", "swim", "last"],
+        answerIndex: 3,
+        source: "2023マーク4 ことわざ",
+      },
+      {
+        num: 19,
+        before: "When you make a speech, it is not important to speak ",
+        after: " to your script.",
+        ja: "スピーチをするとき、原稿通りに話すことは重要ではない。",
+        choices: ["looking", "according", "talking", "walking"],
+        answerIndex: 1,
+        source: "2023マーク5 スピーチ",
+      },
+      {
+        num: 20,
+        before: "During my speech, some people looked at me and ",
+        after: " with a smile.",
+        ja: "スピーチの間、何人かの人が私を見て笑顔でうなずいてくれた。",
+        choices: ["drowned", "scolded", "nodded", "reduced"],
+        answerIndex: 2,
+        source: "2023マーク5 スピーチ",
+      },
+    ],
+  },
+];

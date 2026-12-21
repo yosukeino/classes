@@ -42,6 +42,19 @@ export interface UsagePattern {
 
 export const MATERIALS: MaterialItem[] = [
   {
+    id: "j3-camp-vocab",
+    title: "中3英語 合宿用・長文連動 単語テスト（20問×4セット＝80問・A4一発印刷）",
+    subtitle:
+      "合宿長文18本の本文から重複ゼロで厳選した80語。1セット20問（英→日5問・日→英5問・4択穴埋め10問）×4セットを、A4縦ぴったり1枚でワンクリック印刷（単体・全4セット一括・解答出典シート）できます。",
+    category: "英語・英文法",
+    target: "中学3年生 英語（合宿・高校入試）",
+    updatedAt: "2026-12-21",
+    href: "/materials/j3-camp-vocab",
+    featured: true,
+    featuredLabel: "単語テスト4セット・A4印刷",
+    tags: ["中3合宿", "単語テスト80問", "4択穴埋め", "A4一発印刷", "長文連動"],
+  },
+  {
     id: "j3-camp-reading",
     title: "中3英語 合宿用・長文読解特訓パック（全18本・A4一発印刷＆解説解答つき）",
     subtitle:

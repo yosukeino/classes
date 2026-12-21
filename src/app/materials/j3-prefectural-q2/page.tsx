@@ -60,6 +60,9 @@ export default function J3PrefecturalQ2Page() {
             <Link href="/materials/j3-camp-reading" className="btn btn-ghost">
               <BookOpen size={16} /> 合宿用・長文読解18本パックへ
             </Link>
+            <Link href="/materials/j3-camp-vocab" className="btn btn-ghost">
+              <BookOpen size={16} /> 長文連動 単語テスト（4セット）
+            </Link>
             <a
               href="https://homework-delta-sepia.vercel.app/drills/j3-prefectural-q2"
               target="_blank"
