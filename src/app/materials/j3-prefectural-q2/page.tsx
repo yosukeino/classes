@@ -57,6 +57,9 @@ export default function J3PrefecturalQ2Page() {
             >
               <FileDown size={16} /> 解答・解説PDFを開く
             </a>
+            <Link href="/materials/j3-camp-reading" className="btn btn-ghost">
+              <BookOpen size={16} /> 合宿用・長文読解18本パックへ
+            </Link>
             <a
               href="https://homework-delta-sepia.vercel.app/drills/j3-prefectural-q2"
               target="_blank"

@@ -42,6 +42,19 @@ export interface UsagePattern {
 
 export const MATERIALS: MaterialItem[] = [
   {
+    id: "j3-camp-reading",
+    title: "中3英語 合宿用・長文読解特訓パック（全18本・A4一発印刷＆解説解答つき）",
+    subtitle:
+      "2泊3日・12コマの中3英語勉強合宿向け長文プリント集。県立本番レベルの記述式9本＋導入向けマーク式9本（全問A4 1枚）を不要箇所カット済みで収録。個別プレビュー印刷・9本一括PDF・公式解説解答つき。",
+    category: "英語・英文法",
+    target: "中学3年生 英語（合宿・高校入試）",
+    updatedAt: "2026-12-21",
+    href: "/materials/j3-camp-reading",
+    featured: true,
+    featuredLabel: "合宿長文18本・A4印刷",
+    tags: ["中3合宿", "長文読解18本", "記述・資料読み取り", "A4印刷PDF", "解説解答つき"],
+  },
+  {
     id: "r5-kyotsu-sai-reading-first-half",
     title: "R5 共通テスト追試 英語リーディング 前半（第1〜3問）授業ガイド（50分・板書案・全23問解説つき）",
     subtitle:
