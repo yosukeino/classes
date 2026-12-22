@@ -42,6 +42,19 @@ export interface UsagePattern {
 
 export const MATERIALS: MaterialItem[] = [
   {
+    id: "j2-science-japan-weather",
+    title: "中2理科 指導ガイド：日本の天気（海風・陸風・季節風・気団・台風＋Try IT動画4本）",
+    subtitle:
+      "単元18『日本の天気』（p.104〜107）の50分授業ガイド。「フライパンと水」の比喩、3気団＆四季の天気図、3分割黒板レイアウト、映像授業 Try IT公式YouTube動画4本（ページ内再生対応）、p.105〜107全問解答カンペを収録。",
+    category: "理科・物理",
+    target: "中学2年生 理科",
+    updatedAt: "2026-12-22",
+    href: "/materials/j2-science-japan-weather",
+    featured: true,
+    featuredLabel: "指導ガイド・動画つき",
+    tags: ["日本の天気", "海風・陸風・季節風", "気団・台風", "Try IT動画", "板書ガイド"],
+  },
+  {
     id: "j3-camp-vocab",
     title: "中3英語 合宿用・長文連動 単語テスト（20問×4セット＝80問・A4一発印刷）",
     subtitle:
