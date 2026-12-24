@@ -100,11 +100,79 @@ export const BACK_TRANSLATION_PROMPTS: BackTranslationPrompt[] = [
     teacherTip:
       "【追加提案】代名詞 them を正確に戻せるかの勝負！誰が誰にニンジンを押し付けているのかで盛り上がります。",
   },
+  {
+    id: "j1-06",
+    num: 6,
+    grade: "j1",
+    gradeLabel: "中1",
+    isOriginal: false,
+    english: "My father cooked curry for us in the kitchen last Saturday night.",
+    japaneseRef: "私の父は先週の土曜の夜、台所で私たちにカレーを作ってくれました。",
+    grammarFocus: "一般動詞の過去形（cooked）・for us・時の表現",
+    driftPoints: [
+      "last Saturday night（先週の土曜の夜）が「昨日」や「毎週土曜」にズレやすい",
+      "cooked（作った）が ate（食べた）や bought（買った）に変わりやすい",
+      "for us（私たちのために）が抜けて「父が1人でカレーを食べた」になる！",
+    ],
+    teacherTip:
+      "【追加提案】中1後半の過去形＋日時表現の定番ミスが一気に出ます。「いつ・誰のために」が残っているかチェック！",
+  },
+  {
+    id: "j1-07",
+    num: 7,
+    grade: "j1",
+    gradeLabel: "中1",
+    isOriginal: false,
+    english: "Ken can play the piano very well, but he cannot swim fast.",
+    japaneseRef: "ケンはとても上手にピアノを弾けますが、速く泳ぐことはできません。",
+    grammarFocus: "助動詞 can / cannot・楽器の the・副詞（well / fast）",
+    driftPoints: [
+      "cannot swim fast（速く泳げない）が「まったく泳げない」に大げさ化しやすい！",
+      "play the piano の the が英訳ターンで抜け落ちる（中1超定番ミス）",
+      "very well と fast が入れ替わったり、but が and に変わったりする",
+    ],
+    teacherTip:
+      "【追加提案】「泳げない」と「速く泳げない」は全然ちがう！＆楽器の the チェックにも使える万能お題です。",
+  },
+  {
+    id: "j1-08",
+    num: 8,
+    grade: "j1",
+    gradeLabel: "中1",
+    isOriginal: false,
+    english: "Does your grandmother usually drink green tea at seven every morning?",
+    japaneseRef: "あなたのおばあさんは毎朝7時にたいてい緑茶を飲みますか？",
+    grammarFocus: "三単現の疑問文（Does）・頻度副詞 usually・時刻",
+    driftPoints: [
+      "疑問文（？）だったのに、途中で普通の肯定文「おばあさんは毎朝飲む」に化けやすい！",
+      "green tea（緑茶）がただの tea や coffee に変化する",
+      "usually や at seven（7時に）のどちらかが脱落しやすい",
+    ],
+    teacherTip:
+      "【追加提案】唯一の「疑問文」お題！最後にクエスチョンマークまで生き残っていたら拍手ものです。",
+  },
+  {
+    id: "j1-09",
+    num: 9,
+    grade: "j1",
+    gradeLabel: "中1",
+    isOriginal: false,
+    english: "We saw five big white birds on the roof of our school.",
+    japaneseRef: "私たちは学校の屋根の上に大きな白い鳥を5羽見ました。",
+    grammarFocus: "不規則動詞の過去形（saw）・形容詞の並び・on the roof",
+    driftPoints: [
+      "five（5羽）・big（大きい）・white（白い）の3要素が途中で増減・色変えしやすい！",
+      "on the roof（屋根の上）が分からず「学校の上」「空」「庭」にワープする",
+      "saw（見た）が現在形 see や found（見つけた）に変わる",
+    ],
+    teacherTip:
+      "【追加提案】最後に鳥が「何羽・何色・どこに」なったかを黒板に絵で描くと最高に盛り上がります。",
+  },
 
   // ===== 中2レベル =====
   {
     id: "j2-06",
-    num: 6,
+    num: 10,
     grade: "j2",
     gradeLabel: "中2",
     isOriginal: true,
@@ -121,7 +189,7 @@ export const BACK_TRANSLATION_PROMPTS: BackTranslationPrompt[] = [
   },
   {
     id: "j2-07",
-    num: 7,
+    num: 11,
     grade: "j2",
     gradeLabel: "中2",
     isOriginal: true,
@@ -138,7 +206,7 @@ export const BACK_TRANSLATION_PROMPTS: BackTranslationPrompt[] = [
   },
   {
     id: "j2-08",
-    num: 8,
+    num: 12,
     grade: "j2",
     gradeLabel: "中2",
     isOriginal: true,
@@ -155,7 +223,7 @@ export const BACK_TRANSLATION_PROMPTS: BackTranslationPrompt[] = [
   },
   {
     id: "j2-09",
-    num: 9,
+    num: 13,
     grade: "j2",
     gradeLabel: "中2",
     isOriginal: false,
@@ -172,7 +240,7 @@ export const BACK_TRANSLATION_PROMPTS: BackTranslationPrompt[] = [
   },
   {
     id: "j2-10",
-    num: 10,
+    num: 14,
     grade: "j2",
     gradeLabel: "中2",
     isOriginal: false,
@@ -191,7 +259,7 @@ export const BACK_TRANSLATION_PROMPTS: BackTranslationPrompt[] = [
   // ===== 中3レベル =====
   {
     id: "j3-11",
-    num: 11,
+    num: 15,
     grade: "j3",
     gradeLabel: "中3",
     isOriginal: true,
@@ -208,7 +276,7 @@ export const BACK_TRANSLATION_PROMPTS: BackTranslationPrompt[] = [
   },
   {
     id: "j3-12",
-    num: 12,
+    num: 16,
     grade: "j3",
     gradeLabel: "中3",
     isOriginal: true,
@@ -225,7 +293,7 @@ export const BACK_TRANSLATION_PROMPTS: BackTranslationPrompt[] = [
   },
   {
     id: "j3-13",
-    num: 13,
+    num: 17,
     grade: "j3",
     gradeLabel: "中3",
     isOriginal: true,
@@ -242,7 +310,7 @@ export const BACK_TRANSLATION_PROMPTS: BackTranslationPrompt[] = [
   },
   {
     id: "j3-14",
-    num: 14,
+    num: 18,
     grade: "j3",
     gradeLabel: "中3",
     isOriginal: false,
@@ -259,7 +327,7 @@ export const BACK_TRANSLATION_PROMPTS: BackTranslationPrompt[] = [
   },
   {
     id: "j3-15",
-    num: 15,
+    num: 19,
     grade: "j3",
     gradeLabel: "中3",
     isOriginal: false,

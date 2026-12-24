@@ -173,6 +173,23 @@ export function BackTranslationGameHub() {
     [selectedId]
   );
 
+  const selectedGradeCount = useMemo(
+    () =>
+      BACK_TRANSLATION_PROMPTS.filter((p) => p.grade === selectedPrompt.grade)
+        .length,
+    [selectedPrompt.grade]
+  );
+
+  const gradeCounts = useMemo(
+    () => ({
+      all: BACK_TRANSLATION_PROMPTS.length,
+      j1: BACK_TRANSLATION_PROMPTS.filter((p) => p.grade === "j1").length,
+      j2: BACK_TRANSLATION_PROMPTS.filter((p) => p.grade === "j2").length,
+      j3: BACK_TRANSLATION_PROMPTS.filter((p) => p.grade === "j3").length,
+    }),
+    []
+  );
+
   const filteredPrompts = useMemo(() => {
     if (gradeFilter === "all") return BACK_TRANSLATION_PROMPTS;
     return BACK_TRANSLATION_PROMPTS.filter((p) => p.grade === gradeFilter);
@@ -606,7 +623,7 @@ export function BackTranslationGameHub() {
                 }
               >
                 <Printer size={16} />
-                {selectedPrompt.gradeLabel}の全5問を一括印刷（5枚）
+                {selectedPrompt.gradeLabel}の全{selectedGradeCount}問を一括印刷（{selectedGradeCount}枚）
               </button>
               <button
                 type="button"
@@ -620,11 +637,11 @@ export function BackTranslationGameHub() {
           </div>
         </section>
 
-        {/* SECTION 3: 15-Prompt Bank */}
+        {/* SECTION 3: 19-Prompt Bank */}
         <div id="prompts" className="section-head">
           <h2>
             <Sparkles size={22} color="#1d4ed8" />
-            3. 学年別・お題バンク全15問（決定済み9問＋追加提案6問）
+            3. 学年別・お題バンク全{gradeCounts.all}問（決定済み9問＋追加提案{gradeCounts.all - 9}問）
           </h2>
           <span className="section-sub">
             カードをクリックすると、上のワークシート印刷＆スライド答え合わせ（Slide 6）に即セットされます
@@ -633,10 +650,10 @@ export function BackTranslationGameHub() {
 
         <div className={styles.filterBar} role="tablist" aria-label="学年フィルター">
           {[
-            { key: "all" as const, label: "すべて（15問）" },
-            { key: "j1" as const, label: "中1レベル（5問）" },
-            { key: "j2" as const, label: "中2レベル（5問）" },
-            { key: "j3" as const, label: "中3レベル（5問）" },
+            { key: "all" as const, label: `すべて（${gradeCounts.all}問）` },
+            { key: "j1" as const, label: `中1レベル（${gradeCounts.j1}問）` },
+            { key: "j2" as const, label: `中2レベル（${gradeCounts.j2}問）` },
+            { key: "j3" as const, label: `中3レベル（${gradeCounts.j3}問）` },
           ].map((f) => (
             <button
               key={f.key}
