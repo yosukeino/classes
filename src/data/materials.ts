@@ -42,6 +42,19 @@ export interface UsagePattern {
 
 export const MATERIALS: MaterialItem[] = [
   {
+    id: "jh-back-translation-game",
+    title: "中学英語アクティビティ：和訳英訳伝言ゲーム（進行スライド・タイマー・A4折り返しシート・全15問）",
+    subtitle:
+      "「元の英語→和訳→英訳→和訳（→英訳）」を辞書なしで回し、意味のズレを笑いながら文法復習する統合教材。教室投影スライド全7枚＆ライブタイマー、A4じゃばら折りワークシート（4人・3人兼用）一発印刷、中1〜中3お題15問を収録。",
+    category: "英語・英文法",
+    target: "中学1〜3年生 英語（アクティビティ）",
+    updatedAt: "2026-12-24",
+    href: "/materials/jh-back-translation-game",
+    featured: true,
+    featuredLabel: "授業スライド・A4印刷",
+    tags: ["和訳英訳伝言ゲーム", "アクティビティ", "ライブタイマー", "A4じゃばら折り", "中1〜中3"],
+  },
+  {
     id: "j2-science-japan-weather",
     title: "中2理科 指導ガイド：日本の天気（海風・陸風・季節風・気団・台風＋Try IT動画4本）",
     subtitle:
